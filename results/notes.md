@@ -418,3 +418,16 @@ Anything that differed from README.md during the pilot goes here (a changed comm
   prepare_fanout, grade_fanout, task_times, history_grade (a staged merge conflict and a
   regression were both caught) and run_metrics (on real Claude Code transcripts). Not yet run
   with the real grader: the first real use should be grade_fanout on a finished f01 run.
+
+## 2026-11-21, decision: the real runs are the fan-out round (f01 to f04)
+
+- Ian's decision ("Fold it in now"): merge branch measures-fanout into pilot-fastify-react,
+  skip the single-app runs r02 to r04, and run the four tools on the fan-out round instead.
+  r01-control stays as the single-app result.
+- Caps for the round: $5 or 90 minutes per run (`cost_watch.py --cap 5`).
+- Added `scripts/after_run.sh` (all free scoring in one command) and fan-out support in
+  `fill_results.py`, plus results.csv columns for the new measures and rows f01 to f04.
+  history_grade.py always grades merges and the point just before each one.
+- Still unverified with the real grader: grading a fan-out run. The first check is
+  `bash scripts/after_run.sh f01-control` after f01. If `grade_fanout.sh` scores an app 0 with
+  errors in `runs/f01-control/app-<app>/grade.log`, stop and note it here before f02.

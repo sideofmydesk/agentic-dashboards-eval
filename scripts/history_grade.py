@@ -12,7 +12,7 @@ It answers three questions the final grade can't:
 Graded points are every commit on main (first parent) whose message starts with a task tag,
 every merge commit on main, and the final commit. Each point only runs the tests for tasks
 committed by then, so a point takes about 1 to 3 minutes (npm install plus tests). Use
---every 2 to grade every second point, or --max to cap them.
+--every 2 to grade every second task point (merges are always graded), or --max to cap them.
 
 Usage:
   python3 -I scripts/history_grade.py <run-id> [repo|origin|git-url] [--every N] [--max N]
@@ -102,11 +102,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run_id")
     ap.add_argument("source", nargs="?", default="repo")
-    ap.add_argument("--every", type=int, default=1, help="grade every Nth point (the final commit is always graded)")
+    ap.add_argument("--every", type=int, default=1, help="grade every Nth task point (merges and the final commit are always graded)")
     ap.add_argument("--max", type=int, default=0, help="grade at most this many points")
     ap.add_argument("--only-merges", action="store_true", help="skip grading; just the merge and revert checks")
     ap.add_argument("--keep", action="store_true", help="keep each point's files and node_modules")
-    ap.add_argument("--grader", default=str(root / "scripts" / "grade.sh"))
+    ap.add_argument("--grader", default=os.environ.get("GRADER") or str(root / "scripts" / "grade.sh"))
     a = ap.parse_args()
     runs = pathlib.Path(os.environ.get("BENCH_RUNS", root / "runs")).resolve()
     run = runs / a.run_id
@@ -136,7 +136,11 @@ def main():
         if m or is_merge or i == len(history) - 1:
             points.append({"commit": sha, "subject": subject[:80], "merge": is_merge,
                            "done": {k: set(v) for k, v in done.items()}})
-    graded = points[::a.every]
+    # Merges, and the point just before each one, are always graded: that is where one agent's
+    # work most often breaks another's, and the point before is what the merge is compared with.
+    keep = {i for i, p in enumerate(points) if p["merge"]}
+    keep |= {i - 1 for i in keep if i > 0}
+    graded = [p for i, p in enumerate(points) if i in keep or i % a.every == 0]
     if points and graded[-1] is not points[-1]:
         graded.append(points[-1])
     if a.max and len(graded) > a.max:

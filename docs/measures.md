@@ -54,24 +54,13 @@ Parallel branches all edit it, so it is where merge conflicts happen; `grade_fan
 counts the committed tasks whose line went missing.
 
 Same four tools, same prompts apart from the task counts (`prompts/f0*.md`, `prompts/fanout-core.md`).
-Suggested cap: `--cap 5` per run (about $17 at most for all four with the control well under
+Cap: `--cap 5` per run (about $17 at most for all four with the control well under
 it; inferred from the pilot costs), `--minutes 90`.
 
-```bash
-bash scripts/prepare_fanout.sh f01-control                 # free
-python3 -I scripts/cost_watch.py --run-dir runs/f01-control --cap 5
-bash scripts/start_run.sh f01-control                      # f02-agent-teams the same way;
-                                                           # Gas Town and Orchestrator.inc as in README 7 and 8
-# After the run, all free:
-bash scripts/grade_fanout.sh f01-control [repo|origin]     # per-app tests + changelog check
-python3 -I scripts/task_times.py f01-control [repo|origin] # tasks done by minute, per app
-python3 -I scripts/run_metrics.py f01-control              # measures 1 and 2
-python3 -I scripts/history_grade.py f01-control [repo|origin] --every 2   # measure 3
-# For each tool run: python3 -I scripts/run_metrics.py f02-agent-teams --baseline f01-control
-```
-
-Gas Town needs the rig pointed at the f03 repo and Orchestrator.inc the f04 repo, exactly as
-in README steps 7 and 8.
+The README's run steps (6 to 8) now run this round. After each run, `scripts/after_run.sh
+<run-id> [repo|origin]` does all the free scoring: `grade_fanout.sh`, `task_times.py`,
+`quality.sh` per app, `run_metrics.py` (against f01-control once it exists) and
+`history_grade.py --every 2`, then `fill_results.py`.
 
 ## Not scripted yet
 
