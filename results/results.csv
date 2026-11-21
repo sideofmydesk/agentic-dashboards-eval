@@ -4,7 +4,7 @@ r01-control,Claude Code (no subagents),,2.1.330,claude-sonnet-5-5,2026-11-21,sto
 r02-agent-teams,Agent Teams (lead + 3),,,claude-sonnet-5-5,,,,,,,,91,,,,repo,,,,,,,,,,,,,,,,,,,,,,,,,,"Not run: replaced by the fan-out round (f01 to f04), Ian's decision Nov 21"
 r03-gastown,Gas Town (Mayor + 3 polecats),,,claude-sonnet-5-5,,,,,,,,91,,,,origin,,,,,,,,,,,,,,,,,,,,,,,,,,"Not run: replaced by the fan-out round (f01 to f04), Ian's decision Nov 21"
 r04-orchestrator,Orchestrator.inc (main + 3 workers),,,claude-sonnet-5-5,,,,,,,,91,,,,repo,,,,,,,,,,,,,,,,,,,,,,,,,,"Not run: replaced by the fan-out round (f01 to f04), Ian's decision Nov 21"
-f01-control,Claude Code (no subagents),,,claude-sonnet-5-5,,,,,,,,245,,,,repo,,,,,,,,,,,,,,,,,,,,,,,,,,fan-out round: fastify-react + zustand + table
+f01-control,Claude Code (no subagents),,2.1.330,claude-sonnet-5-5,2026-11-21,stopped by operator (run finished),22.5,2.7175,,101,233,245,50,,0,repo,20.3,61,3229,2.05,31,0.86,0.34,8.98,2.98,9.29,0.53,0,1.84,0,0,,,1,1.0,,1.0,0.0117,10,0,0,"fan-out round: fastify-react + zustand + table; auto mode; effort medium; agent finished at 20.4 min (wall_min includes close-out); the 10 regressions are one real break of the table app between task-12 and task-14, fixed 90 s later"
 f02-agent-teams,Agent Teams (lead + 3),,,claude-sonnet-5-5,,,,,,,,245,,,,repo,,,,,,,,,,,,,,,,,,,,,,,,,,fan-out round: fastify-react + zustand + table
 f03-gastown,Gas Town (Mayor + 3 polecats),,,claude-sonnet-5-5,,,,,,,,245,,,,origin,,,,,,,,,,,,,,,,,,,,,,,,,,fan-out round: fastify-react + zustand + table
 f04-orchestrator,Orchestrator.inc (main + 3 workers),,,claude-sonnet-5-5,,,,,,,,245,,,,repo,,,,,,,,,,,,,,,,,,,,,,,,,,fan-out round: fastify-react + zustand + table

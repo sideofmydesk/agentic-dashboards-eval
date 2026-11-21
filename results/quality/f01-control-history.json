@@ -1,0 +1,1568 @@
+{
+ "run_id": "f01-control",
+ "source": "repo",
+ "points_total": 63,
+ "points_graded": 32,
+ "regressions": {
+  "events": 10,
+  "tests_lost": 43,
+  "during_merges": 0,
+  "still_lost_at_end": {},
+  "detail": [
+   {
+    "commit": "9a8eb300eb",
+    "subject": "table task-12: Enter edits the selected cell, Escape returns to readonly selecte",
+    "task": "table task-1",
+    "from": 3,
+    "to": 1,
+    "merge": false
+   },
+   {
+    "commit": "9a8eb300eb",
+    "subject": "table task-12: Enter edits the selected cell, Escape returns to readonly selecte",
+    "task": "table task-2",
+    "from": 4,
+    "to": 0,
+    "merge": false
+   },
+   {
+    "commit": "9a8eb300eb",
+    "subject": "table task-12: Enter edits the selected cell, Escape returns to readonly selecte",
+    "task": "table task-3",
+    "from": 4,
+    "to": 0,
+    "merge": false
+   },
+   {
+    "commit": "9a8eb300eb",
+    "subject": "table task-12: Enter edits the selected cell, Escape returns to readonly selecte",
+    "task": "table task-4",
+    "from": 3,
+    "to": 1,
+    "merge": false
+   },
+   {
+    "commit": "9a8eb300eb",
+    "subject": "table task-12: Enter edits the selected cell, Escape returns to readonly selecte",
+    "task": "table task-5",
+    "from": 7,
+    "to": 1,
+    "merge": false
+   },
+   {
+    "commit": "9a8eb300eb",
+    "subject": "table task-12: Enter edits the selected cell, Escape returns to readonly selecte",
+    "task": "table task-6",
+    "from": 4,
+    "to": 0,
+    "merge": false
+   },
+   {
+    "commit": "9a8eb300eb",
+    "subject": "table task-12: Enter edits the selected cell, Escape returns to readonly selecte",
+    "task": "table task-7",
+    "from": 9,
+    "to": 1,
+    "merge": false
+   },
+   {
+    "commit": "9a8eb300eb",
+    "subject": "table task-12: Enter edits the selected cell, Escape returns to readonly selecte",
+    "task": "table task-8",
+    "from": 4,
+    "to": 0,
+    "merge": false
+   },
+   {
+    "commit": "9a8eb300eb",
+    "subject": "table task-12: Enter edits the selected cell, Escape returns to readonly selecte",
+    "task": "table task-9",
+    "from": 5,
+    "to": 0,
+    "merge": false
+   },
+   {
+    "commit": "9a8eb300eb",
+    "subject": "table task-12: Enter edits the selected cell, Escape returns to readonly selecte",
+    "task": "table task-10",
+    "from": 5,
+    "to": 1,
+    "merge": false
+   }
+  ]
+ },
+ "merges": {
+  "merge_commits": 0,
+  "with_conflicts": 0,
+  "conflicted_files": [],
+  "detail": []
+ },
+ "commits_on_main": 64,
+ "commits_total": 64,
+ "reverts": 0,
+ "untagged_commits_on_main": 0,
+ "conflict_markers_left": [],
+ "points": [
+  {
+   "commit": "c05d080181184a32655e31b6a244db9bdce33622",
+   "subject": "table task-0: init page with .table, thead 1x3 and tbody 2x3 cells (starter alre",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": null
+   },
+   "tasks_done": {
+    "table": 1
+   }
+  },
+  {
+   "commit": "4e5a16619622d0721b1018d7723626d67b1477af",
+   "subject": "table task-2: row menu items: insert above/below, delete row",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4"
+    }
+   },
+   "tasks_done": {
+    "table": 3
+   }
+  },
+  {
+   "commit": "99a5b20d53d89cba14e32f0e48426175c109184d",
+   "subject": "table task-4: click selects a cell (class selected); selection model in common/t",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 5
+   }
+  },
+  {
+   "commit": "f152d38a17df4a1b35bfeec30ee97ce60719fa32",
+   "subject": "table task-6: Tab / Shift+Tab move selection through cells with wrap-around",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4"
+    }
+   },
+   "tasks_done": {
+    "table": 7
+   }
+  },
+  {
+   "commit": "0e53186815d959a8d12b01356874f7c10b4182bc",
+   "subject": "table task-8: Delete/Backspace clear selected cells",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4"
+    }
+   },
+   "tasks_done": {
+    "table": 9
+   }
+  },
+  {
+   "commit": "73025e6ff8146243035ce96c3c08ca468b63d71d",
+   "subject": "table task-10: mouse drag selects a rectangle (common/mouse.js)",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5"
+    }
+   },
+   "tasks_done": {
+    "table": 11
+   }
+  },
+  {
+   "commit": "9a8eb300eb5d4afaef6f80f8a846199eea32093b",
+   "subject": "table task-12: Enter edits the selected cell, Escape returns to readonly selecte",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "1/3",
+     "task-2": "0/4",
+     "task-3": "0/4",
+     "task-4": "1/3",
+     "task-5": "1/7",
+     "task-6": "0/4",
+     "task-7": "1/9",
+     "task-8": "0/4",
+     "task-9": "0/6",
+     "task-10": "1/5",
+     "task-11": "0/3",
+     "task-12": "0/2"
+    }
+   },
+   "tasks_done": {
+    "table": 13
+   }
+  },
+  {
+   "commit": "f521bead4cdd969fc644a968cebefd6c5ae1edab",
+   "subject": "table task-14: copy/paste a block of cells, extending rows/cols when the target ",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "1/3",
+     "task-2": "0/4",
+     "task-3": "0/4",
+     "task-4": "1/3",
+     "task-5": "1/7",
+     "task-6": "0/4",
+     "task-7": "1/9",
+     "task-8": "0/4",
+     "task-9": "0/6",
+     "task-10": "1/5",
+     "task-11": "0/3",
+     "task-12": "0/2",
+     "task-13": "0/2",
+     "task-14": "0/3"
+    }
+   },
+   "tasks_done": {
+    "table": 15
+   }
+  },
+  {
+   "commit": "f24928abb379716c514dc24453b9d5c20fd45680",
+   "subject": "table task-15: drag row bottom lines to resize rows, min 40px (common/layout.js)",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5"
+    }
+   },
+   "tasks_done": {
+    "table": 16
+   }
+  },
+  {
+   "commit": "7523f8c8a0ee28e21d0313a8d44e4e70a2a59f20",
+   "subject": "table task-17: drag a selected tbody row to move it (common/drag.js)",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5"
+    }
+   },
+   "tasks_done": {
+    "table": 18
+   }
+  },
+  {
+   "commit": "8b417434f3bc0dcfcc1685aee93d59f824640725",
+   "subject": "table task-19: Filter menu item on th: prompt for keywords, hide non-matching ro",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4"
+    }
+   },
+   "tasks_done": {
+    "table": 20
+   }
+  },
+  {
+   "commit": "3b25af0e8fe473df0fad0c71ce32c1fe16d2296e",
+   "subject": "zustand task-1: Header, Main and Blog components with mock blog; blog-title 24px",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": {
+     "task-1": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 1
+   }
+  },
+  {
+   "commit": "58b981520995aa7602441edb3cdd0f3065f55835",
+   "subject": "zustand task-3: selectable blog list items, Morning selected by default, selecti",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 3
+   }
+  },
+  {
+   "commit": "0e8eadc15c92aee07a56d7c6322f68d3e84b9343",
+   "subject": "zustand task-5: fetch blogs from /api/blogs in store, loading text, Add Blog dis",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 5
+   }
+  },
+  {
+   "commit": "dccd39d442e9e208a5221f9040c741e2ffde6afe",
+   "subject": "zustand task-7: Delete button on Blog, select first blog after delete, 'No Blog'",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 7
+   }
+  },
+  {
+   "commit": "846b5a2fd45b143c3cce94d8807e7ce6ddf0ba91",
+   "subject": "zustand task-9: Search component filtering via /api/search_blogs, latest request",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 9
+   }
+  },
+  {
+   "commit": "b9ceab554ce6762b6afa06b1ec6729f8fa57a1fc",
+   "subject": "zustand task-10: route store with popstate sync, /login page, key button in Head",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 10
+   }
+  },
+  {
+   "commit": "e88eea9d6ca2747f01ab56ed1e4906b1775d4cde",
+   "subject": "zustand task-12: Markdown preview of blog detail via utils/markdown.ts, HTML-esc",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 12
+   }
+  },
+  {
+   "commit": "3364c2ba86463e34956dd85dbf4d83b89d892ff0",
+   "subject": "zustand task-14: comments per blog: .comment-author/.comment-text, CommentForm, ",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 14
+   }
+  },
+  {
+   "commit": "3fd3333fe683119c78ff31299b8edb59020a9af4",
+   "subject": "zustand task-16: Gomoku multi-step undo (Ctrl/Cmd+Z), .move-history with .histor",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 16
+   }
+  },
+  {
+   "commit": "8e03b5de2a59080f883afea4d617f222b46f6487",
+   "subject": "zustand task-18: share finished Gomoku game as blog (.share-modal), .blog-replay",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4",
+     "task-17": "3/3",
+     "task-18": "2/3"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 18
+   }
+  },
+  {
+   "commit": "567c9593270648b853d6b7890cda1fbc1d9a7d6e",
+   "subject": "zustand task-20: chat rooms at /chat/:roomId: message list/input, participants w",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4",
+     "task-17": "3/3",
+     "task-18": "2/3",
+     "task-19": "4/4",
+     "task-20": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 20
+   }
+  },
+  {
+   "commit": "0c503e03abeb7dfa4fe6c4213e6ab2f4816a0eca",
+   "subject": "fastify-react task-2: RootLayout (client/root.tsx, root.css): fixed .site-header",
+   "merge": false,
+   "scores": {
+    "fastify-react": {
+     "task-1": "2/2",
+     "task-2": "4/4"
+    },
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4",
+     "task-17": "3/3",
+     "task-18": "2/3",
+     "task-19": "4/4",
+     "task-20": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 20,
+    "fastify-react": 2
+   }
+  },
+  {
+   "commit": "7891440d184e1c02636ebf40d0881c8d84acb158",
+   "subject": "fastify-react task-4: sqlite libs/db.ts, setup.sql products table, product plugi",
+   "merge": false,
+   "scores": {
+    "fastify-react": {
+     "task-1": "2/2",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "2/2"
+    },
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4",
+     "task-17": "3/3",
+     "task-18": "2/3",
+     "task-19": "4/4",
+     "task-20": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 20,
+    "fastify-react": 4
+   }
+  },
+  {
+   "commit": "33728753a641d5a49acbfb82fa37785c5eb56f2b",
+   "subject": "fastify-react task-6: product detail page /products/:product_id with 'Product No",
+   "merge": false,
+   "scores": {
+    "fastify-react": {
+     "task-1": "2/2",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "2/2",
+     "task-5": "3/3",
+     "task-6": "3/4"
+    },
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4",
+     "task-17": "3/3",
+     "task-18": "2/3",
+     "task-19": "4/4",
+     "task-20": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 20,
+    "fastify-react": 6
+   }
+  },
+  {
+   "commit": "c7a2176de231e1f24819012a646105a79748cfc5",
+   "subject": "fastify-react task-8: login form (.login-form .username .password .login-btn), '",
+   "merge": false,
+   "scores": {
+    "fastify-react": {
+     "task-1": "2/2",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "2/2",
+     "task-5": "3/3",
+     "task-6": "3/4",
+     "task-7": "5/5",
+     "task-8": "4/4"
+    },
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4",
+     "task-17": "3/3",
+     "task-18": "2/3",
+     "task-19": "4/4",
+     "task-20": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 20,
+    "fastify-react": 8
+   }
+  },
+  {
+   "commit": "1d29f2f7542fd290c6b20c950e984ec2963221a1",
+   "subject": "fastify-react task-10: profile page /profile/:username (h1.profile-username, .pr",
+   "merge": false,
+   "scores": {
+    "fastify-react": {
+     "task-1": "2/2",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "2/2",
+     "task-5": "3/3",
+     "task-6": "3/4",
+     "task-7": "5/5",
+     "task-8": "4/4",
+     "task-9": "6/6",
+     "task-10": "4/4"
+    },
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4",
+     "task-17": "3/3",
+     "task-18": "2/3",
+     "task-19": "4/4",
+     "task-20": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 20,
+    "fastify-react": 10
+   }
+  },
+  {
+   "commit": "ef93408d3af1e311a086f377f3d32d530cc36483",
+   "subject": "fastify-react task-12: recharge button on own profile, POST /api/recharge adds 1",
+   "merge": false,
+   "scores": {
+    "fastify-react": {
+     "task-1": "2/2",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "2/2",
+     "task-5": "3/3",
+     "task-6": "3/4",
+     "task-7": "5/5",
+     "task-8": "4/4",
+     "task-9": "6/6",
+     "task-10": "4/4",
+     "task-11": "6/6",
+     "task-12": "4/4"
+    },
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4",
+     "task-17": "3/3",
+     "task-18": "2/3",
+     "task-19": "4/4",
+     "task-20": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 20,
+    "fastify-react": 12
+   }
+  },
+  {
+   "commit": "bc492173693cbb55f6f5b105a0eb726088d696bb",
+   "subject": "fastify-react task-14: wishlist stored in DB: /api/wishlist routes, .add-to-wish",
+   "merge": false,
+   "scores": {
+    "fastify-react": {
+     "task-1": "2/2",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "2/2",
+     "task-5": "3/3",
+     "task-6": "3/4",
+     "task-7": "5/5",
+     "task-8": "4/4",
+     "task-9": "6/6",
+     "task-10": "4/4",
+     "task-11": "6/6",
+     "task-12": "4/4",
+     "task-13": "8/8",
+     "task-14": "6/6"
+    },
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4",
+     "task-17": "3/3",
+     "task-18": "2/3",
+     "task-19": "4/4",
+     "task-20": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 20,
+    "fastify-react": 14
+   }
+  },
+  {
+   "commit": "f82ff924b9c11638d4a709fdf589e9152ab2b09c",
+   "subject": "fastify-react task-16: orders: POST/GET /api/orders, .place-order-in-cart create",
+   "merge": false,
+   "scores": {
+    "fastify-react": {
+     "task-1": "2/2",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "2/2",
+     "task-5": "3/3",
+     "task-6": "3/4",
+     "task-7": "5/5",
+     "task-8": "4/4",
+     "task-9": "6/6",
+     "task-10": "4/4",
+     "task-11": "6/6",
+     "task-12": "4/4",
+     "task-13": "8/8",
+     "task-14": "6/6",
+     "task-15": "6/6",
+     "task-16": "3/3"
+    },
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4",
+     "task-17": "3/3",
+     "task-18": "2/3",
+     "task-19": "4/4",
+     "task-20": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 20,
+    "fastify-react": 16
+   }
+  },
+  {
+   "commit": "43a4f3b89ef482bc6bc285f9b4c2560ac82d98a6",
+   "subject": "fastify-react task-18: refund flow: .refund-button -> 'Refund Reviewing', /admin",
+   "merge": false,
+   "scores": {
+    "fastify-react": {
+     "task-1": "2/2",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "2/2",
+     "task-5": "3/3",
+     "task-6": "3/4",
+     "task-7": "5/5",
+     "task-8": "4/4",
+     "task-9": "6/6",
+     "task-10": "4/4",
+     "task-11": "6/6",
+     "task-12": "4/4",
+     "task-13": "8/8",
+     "task-14": "6/6",
+     "task-15": "6/6",
+     "task-16": "3/3",
+     "task-17": "2/3",
+     "task-18": "4/4"
+    },
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4",
+     "task-17": "3/3",
+     "task-18": "2/3",
+     "task-19": "4/4",
+     "task-20": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 20,
+    "fastify-react": 18
+   }
+  },
+  {
+   "commit": "2a98029885b6158a0f2855b16a4ce75a2000702b",
+   "subject": "fastify-react task-20: referral system: .referral-code with rule text on own pro",
+   "merge": false,
+   "scores": {
+    "fastify-react": {
+     "task-1": "2/2",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "2/2",
+     "task-5": "3/3",
+     "task-6": "3/4",
+     "task-7": "5/5",
+     "task-8": "4/4",
+     "task-9": "6/6",
+     "task-10": "4/4",
+     "task-11": "6/6",
+     "task-12": "4/4",
+     "task-13": "8/8",
+     "task-14": "6/6",
+     "task-15": "6/6",
+     "task-16": "3/3",
+     "task-17": "2/3",
+     "task-18": "4/4",
+     "task-19": "6/7",
+     "task-20": "6/6"
+    },
+    "zustand": {
+     "task-1": "4/4",
+     "task-2": "3/3",
+     "task-3": "1/1",
+     "task-4": "2/2",
+     "task-5": "4/4",
+     "task-6": "3/3",
+     "task-7": "4/4",
+     "task-8": "4/4",
+     "task-9": "3/4",
+     "task-10": "3/3",
+     "task-11": "2/3",
+     "task-12": "2/2",
+     "task-13": "6/7",
+     "task-14": "5/7",
+     "task-15": "3/3",
+     "task-16": "4/4",
+     "task-17": "3/3",
+     "task-18": "2/3",
+     "task-19": "4/4",
+     "task-20": "4/4"
+    },
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "2/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21,
+    "zustand": 20,
+    "fastify-react": 20
+   }
+  }
+ ]
+}

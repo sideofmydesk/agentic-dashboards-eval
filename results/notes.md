@@ -431,3 +431,42 @@ Anything that differed from README.md during the pilot goes here (a changed comm
 - Still unverified with the real grader: grading a fan-out run. The first check is
   `bash scripts/after_run.sh f01-control` after f01. If `grade_fanout.sh` scores an app 0 with
   errors in `runs/f01-control/app-<app>/grade.log`, stop and note it here before f02.
+
+## 2026-11-21, f01-control: fan-out run
+
+- Before the run (free): the reference solutions for the two new apps were graded with the
+  real grader for the first time: zustand 72/72, table 82/82 (fastify-react was 91/91
+  earlier), so per-app grading works outside the stand-in.
+- Started by the helper session at Ian's request at 20:53Z, harness commit
+  fa63c46. Watcher `--cap 5` (90 minutes), confirmed running
+  before the tool was started. Auto mode, refuse-instead-of-ask, no human approvals.
+- f01-control result: 233/245 tests (fastify-react 88/91, zustand 66/72, table 79/82),
+  50/60 tasks fully passing, 61/61 task commits by 20.3 minutes, watcher estimate $2.72
+  over 101 model calls (cap $5 not reached), 0 interventions, 0 actions blocked by auto
+  mode, effort medium, permission mode auto. The agent said DONE and left no server on
+  ports 3005, 3006, 3007 or 3211. `after_run.sh` took 32 minutes.
+- First real use of the fan-out scoring: it works. No app scored 0, no grade.log has an
+  error, every Playwright stderr log is empty, and the reference solutions score full
+  marks. Things to know about its output:
+  - Table has a 21st test file, `init.spec.js` (3 tests, for task-0 "init"), which
+    `score.py` does not count because it only reads `task-N` files. Playwright ran 85
+    table tests; the score reports 79/82. The round's real total is 248 tests, of which
+    245 are scored, and table's task-0 is unscored ("60 tasks").
+  - Zustand reports 66/72 from 5 failures plus 1 skipped test (task-14 "Attempt to undo on
+    the wrong blog", skipped by Playwright after an earlier failure in its group). A skip
+    counts as not passed.
+  - `changelog.duplicates` lists "table 7" and "zustand 9". Those are the two fix commits,
+    which the prompt tells agents to label the same way, so duplicates are expected and
+    are not a merge problem. `missing` is 0.
+  - `history_grade.py` reported 10 regressions (43 tests lost, none left at the end). This
+    is one real event: the table app was broken from the task-12 commit to the task-14
+    commit (missing `selectRow`/`selectCol` exports) and fixed 90 seconds later by a
+    "table task-7: fix" commit. Each affected task counts as one regression, so one break
+    reads as 10.
+  - `run_metrics.py` classes the lone control session as "orchestrator" with cost share
+    1.0; for the control that column means nothing. It also shows 193 calls for the
+    session where the watcher counted 101 model calls; the dollar figures agree ($2.72).
+  - `tasks_in_order_from_1` is blank for fan-out rows, and `wall_min` (22.5) includes the
+    helper's close-out; the agent's own time is 20.4 minutes.
+  - fastify-react scored 88 here against 89 in r01: the extra miss is task 19, where the
+    agent chose to leave the comment form visible after commenting.
