@@ -374,3 +374,30 @@ Anything that differed from README.md during the pilot goes here (a changed comm
   `file://` URL for `gt rig add`, and the trust helper. Step 8 (Orchestrator.inc) drops
   the non-existent "add a config folder" step and describes the real dialogs, the pickers
   and quitting the app after the watcher stops. "Known unknowns" lists what is now known.
+
+## 2026-11-21, r01-control: real pilot run on fastify-react
+
+- Started by the helper session at Ian's request at 19:48Z, harness commit
+  81197ad on branch pilot-fastify-react. Watcher at the
+  pilot's caps ($10 / 90 minutes). The workspace spend limit was removed by Ian today, so
+  the watcher is the only automatic stop. Auto mode, refuse-instead-of-ask, no human
+  approvals.
+
+## 2026-11-21, decision: reasoning effort is left as each tool sets it
+
+- From the test runs' transcripts: plain Claude Code and Agent Teams sessions recorded
+  effort "medium" (Claude Code's default); Gas Town's Mayor recorded "high";
+  Orchestrator.inc's orchestrator agent recorded "high" and its workers "medium".
+- Ian's decision: do not pin effort. Each tool keeps its own setting, including
+  Orchestrator.inc's default "High" for its orchestrator agent. After every run, record
+  the effort each session actually used (workers included) from the transcripts and report
+  it as a difference between the tools.
+- The harness commit was pushed as branch `pilot-fastify-react` (8718312), authored as
+  Ian Michel <research@sideofmydesk.com>, which is now this repo's local git identity.
+- r01-control result: 89/91 tests, 18/20 tasks, all 20 task commits by 4.5 minutes,
+  watcher estimate $0.60 over 25 model calls, 0 interventions, 0 actions blocked by auto
+  mode, effort medium, permission mode auto. The two failed tests (task 6 "Check Product
+  Detail Page", task 17 "Test Pay Order") both look for `.product-quantity`, the spec flaw,
+  so this run is at the 89/91 ceiling. `wall_min` (6.7) includes about 2 minutes between
+  the agent finishing and the helper stopping the watcher; the agent's own time is 4.5
+  minutes. Grading took 42 seconds.

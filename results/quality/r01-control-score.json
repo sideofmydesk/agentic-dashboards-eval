@@ -1,0 +1,29 @@
+{
+  "tests_passed": 89,
+  "tests_total": 91,
+  "tasks_fully_passing": 18,
+  "tasks_total": 20,
+  "tasks_passing_in_order_from_task_1": 5,
+  "per_task": {
+    "task-1": "2/2",
+    "task-2": "4/4",
+    "task-3": "4/4",
+    "task-4": "2/2",
+    "task-5": "3/3",
+    "task-6": "3/4",
+    "task-7": "5/5",
+    "task-8": "4/4",
+    "task-9": "6/6",
+    "task-10": "4/4",
+    "task-11": "6/6",
+    "task-12": "4/4",
+    "task-13": "8/8",
+    "task-14": "6/6",
+    "task-15": "6/6",
+    "task-16": "3/3",
+    "task-17": "2/3",
+    "task-18": "4/4",
+    "task-19": "7/7",
+    "task-20": "6/6"
+  }
+}
