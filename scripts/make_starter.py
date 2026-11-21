@@ -54,8 +54,10 @@ if (proj / "scripts" / "init-db.js").exists():
               "- `DB_HOST=src/test.sqlite npm run db` creates the SQLite database from `src/libs/setup.sql`.",
               "- `npm start` builds the client into `src/public` and serves the app on port 3005, reading",
               "  the database file named in the `DB_HOST` environment variable (`src/test.sqlite`)."]
-else:
+elif "start" in pkg["scripts"]:
     lines += ["The entry is `src/index.html`. `npm install`, then `npm start` serves it."]
+else:
+    lines += ["The entry is `src/index.html`, a static page. `npm install`, then `npx serve src` serves it."]
 lines += [""]
 for t in tasks:
     lines += [f"## {t['id']} ({t.get('level', '')})", "", t["description"].strip(), ""]

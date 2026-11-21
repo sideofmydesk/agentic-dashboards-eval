@@ -322,6 +322,13 @@ git add results && git commit -m "Pilot results" && git push
 Add each run's real cost from the Console (Usage, filter workspace `dashboards-eval`, by
 day) to the `console_usd` column. The pilot's per-run cost sizes the full study.
 
+## 10. Extra measures and the fan-out round (optional)
+
+The measures above mostly show overhead, because the 20 tasks run one after another.
+`docs/measures.md` adds three free measures (concurrency and speedup, coordination cost,
+integration health) and a fan-out round where three apps are built at once, so parallel
+tools have parallel work. Its commands are in that file. Same rules: Ian starts every run.
+
 ## Known unknowns (inferred, checked during the pilot)
 
 Settled by the Nov 21 test runs (details in `results/notes.md`):
@@ -362,7 +369,12 @@ scripts/judge.sh        optional paid blind design review (prompts/judge.md)
 scripts/gt_trust_watch.sh  Gas Town run: answers the folder-trust prompt for its own worktrees
 scripts/bench-user-settings.json  auto mode and its rules for every bench session
 scripts/fill_results.py copies a run's measured numbers into results.csv
+scripts/prepare_fanout.sh  fan-out round: three apps in one starter repo (f01 to f04)
+scripts/grade_fanout.sh    grades each app of a fan-out run, plus the shared changelog
+scripts/run_metrics.py     concurrency, speedup and cost split, from the transcripts
+scripts/history_grade.py   regressions and merge conflicts along main's history
 quality/                pinned tool versions and their configs
 docs/code-quality.md    what each quality number means and where its limits come from
+docs/measures.md        the extra measures and the fan-out round
 results/                results.csv, scorecard.md, interventions.md, notes.md
 ```

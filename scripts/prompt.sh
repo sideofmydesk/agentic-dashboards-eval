@@ -4,4 +4,5 @@
 set -euo pipefail
 _R=$(cd "$(dirname "$0")/.." && pwd)
 grep -v '^<!--' "$_R/prompts/$1.md"
-cat "$_R/prompts/core.md"
+# Fan-out runs (f01 to f04) build three apps at once and use their own core prompt.
+case "$1" in f0*) cat "$_R/prompts/fanout-core.md" ;; *) cat "$_R/prompts/core.md" ;; esac
