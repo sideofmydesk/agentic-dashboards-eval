@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(~/.config/dashboards-eval/api-key)",
+      "Bash(cat ~/.config/dashboards-eval/api-key*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)"
+    ]
+  }
+}

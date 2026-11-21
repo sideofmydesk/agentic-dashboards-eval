@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Bench wrapper for `claude`. Put this folder first on PATH for a pilot run
+# (scripts/bench-shell.sh does it). Every tool that starts `claude` (Agent Teams,
+# Gas Town roles, Orchestrator.inc workers, the control run) then:
+#   - uses a separate Claude Code config folder, so the cost watcher sees only
+#     bench sessions and your normal Claude Code history stays apart;
+#   - bills the API key in your own key file (you create it; nothing here reads
+#     it except this exec);
+#   - runs Sonnet 5.5 for the lead and every worker.
+set -euo pipefail
+SELF_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+CLEAN_PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -v -x -F "$SELF_DIR" | paste -sd: -)
+REAL=$(PATH="$CLEAN_PATH" command -v claude) || { echo "bench-bin/claude: real claude not found on PATH" >&2; exit 127; }
+CFG=${DASHBOARDS_EVAL_HOME:-$HOME/.config/dashboards-eval}
+export CLAUDE_CONFIG_DIR="$CFG/claude"
+if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+  [ -s "$CFG/api-key" ] || { echo "bench-bin/claude: create $CFG/api-key first (see README step 3)" >&2; exit 1; }
+  ANTHROPIC_API_KEY=$(<"$CFG/api-key"); export ANTHROPIC_API_KEY
+fi
+export ANTHROPIC_MODEL=${BENCH_MODEL:-claude-sonnet-5-5}
+export CLAUDE_CODE_SUBAGENT_MODEL=$ANTHROPIC_MODEL
+export DISABLE_TELEMETRY=1 DISABLE_ERROR_REPORTING=1
+exec "$REAL" "$@"

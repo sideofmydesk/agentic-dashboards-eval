@@ -1,0 +1,5 @@
+run_id,tool,tool_version,claude_code_version,model,date_utc,stop_reason,wall_min,cost_watch_usd,console_usd,model_calls,tests_passed,tests_total,tasks_fully_passing,tasks_in_order_from_1,interventions,graded_from,minutes_to_all_tasks_committed,tasks_done_by_60_min,loc,cc_mean,cc_max,cognitive_mean,pct_fn_over_cognitive_15,fn_lines_mean,pct_fn_over_50_lines,smells_per_kloc,dup_pct,modules_in_cycles,mean_fan_out,own_test_files,own_test_cases,coverage_lines_pct,judge_mean,notes
+r01-control,Claude Code (no subagents),,,claude-sonnet-5-5,,,,,,,,59,,,,repo,,,,,,,,,,,,,,,,,,
+r02-agent-teams,Agent Teams (lead + 3),,,claude-sonnet-5-5,,,,,,,,59,,,,repo,,,,,,,,,,,,,,,,,,
+r03-gastown,Gas Town (Mayor + 3 polecats),,,claude-sonnet-5-5,,,,,,,,59,,,,origin,,,,,,,,,,,,,,,,,,
+r04-orchestrator,Orchestrator.inc (main + 3 workers),,,claude-sonnet-5-5,,,,,,,,59,,,,repo,,,,,,,,,,,,,,,,,,

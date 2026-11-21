@@ -1,0 +1,10 @@
+# Run outputs and downloads stay on your machine
+runs/
+vendor/
+node_modules/
+# Never commit keys
+*.key
+api-key
+.env
+.env.*
+__pycache__/
