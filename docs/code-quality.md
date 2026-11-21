@@ -61,6 +61,10 @@ We keep every raw value, so any cutoff can be applied later. The "over the limit
 Baseline: Web-Bench's own human-written reference solution scores `loc=905`, 99 functions,
 mean cyclomatic 1.72 (max 15), mean cognitive 0.62 (max 13), 3% of functions over 50 lines,
 8.8 Sonar smells per 1,000 lines, 0% duplication, no import cycles, no tests.
+That is the `react` project, used for the calibration run. For `fastify-react`, the pilot's
+project, the reference scores `loc=3389`, 264 functions, mean cyclomatic 2.22 (max 13), mean
+cognitive 1.27 (max 19), 11.7% of functions over 50 lines, 11.8 Sonar smells per 1,000 lines,
+13.4% duplication, no import cycles, no tests.
 `check_grader.sh` measures it on your machine too.
 
 ## What tools can't measure: design and architecture

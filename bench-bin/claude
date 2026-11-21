@@ -19,5 +19,17 @@ if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
 fi
 export ANTHROPIC_MODEL=${BENCH_MODEL:-claude-sonnet-5-5}
 export CLAUDE_CODE_SUBAGENT_MODEL=$ANTHROPIC_MODEL
-export DISABLE_TELEMETRY=1 DISABLE_ERROR_REPORTING=1
-exec "$REAL" "$@"
+export DISABLE_TELEMETRY=1 DISABLE_ERROR_REPORTING=1 DISABLE_AUTOUPDATER=1
+# Every bench session runs in auto mode, whichever tool starts it (Gas Town's own settings ask
+# for bypassPermissions, which Claude Code ignores from a project file and replaces with manual).
+MODE=(--permission-mode auto)
+case "${1:-}" in auto-mode|config|mcp|update|doctor|install|plugin|plugins|agents|setup-token) MODE=() ;; esac
+for a in "$@"; do
+  case "$a" in --permission-mode|--permission-mode=*|--dangerously-skip-permissions|--version|-v|--help|-h) MODE=() ;; esac
+done
+# Gas Town sessions work across the whole town folder (rig clones, worktrees, the shared bare
+# repo), not only the folder they start in. --add-dir goes first so it cannot swallow the prompt.
+if [ ${#MODE[@]} -gt 0 ]; then
+  case "$PWD/" in "$HOME/gt/"*) MODE=(--add-dir "$HOME/gt" "${MODE[@]}") ;; esac
+fi
+exec "$REAL" "${MODE[@]}" "$@"

@@ -19,7 +19,7 @@ cd "$APP"
 
 # File sets. Code = the app's source under src/ minus tests and type stubs.
 TEST_RE='(\.(test|spec)\.[cm]?[jt]sx?$)|(/__tests__/)|(^|/)(e2e|tests?)/'
-find . \( -name node_modules -o -name .git \) -prune -o -type f -print | grep -Ev '/(node_modules|dist|build|coverage)/' \
+find . \( -name node_modules -o -name .git \) -prune -o -type f -print | grep -Ev '/(node_modules|dist|build|coverage|public)/' \
   | grep -E '\.[cm]?[jt]sx?$' | sed 's|^\./||' | sort > "$OUT/raw/all_js.txt"
 grep -E "$TEST_RE" "$OUT/raw/all_js.txt" | grep -v '\.d\.ts$' > "$OUT/raw/test_files.txt" || true
 grep -E '^src/' "$OUT/raw/all_js.txt" | grep -Ev "$TEST_RE" | grep -v '\.d\.ts$' > "$OUT/raw/code_files.txt" || true

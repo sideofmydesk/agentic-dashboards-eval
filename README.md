@@ -12,15 +12,17 @@ Four runs build the same app from the same starting point and prompt:
 | `r03-gastown` | Gas Town (gastownhall/gastown) | Mayor + up to 3 polecats (+ its own supervisors) |
 | `r04-orchestrator` | Orchestrator.inc (OrchestratorInc/agent-orchestrator) | main agent + 3 workers |
 
-The app is Web-Bench's `react` project (bytedance/web-bench, Apache-2.0, pinned commit
-`7b31ca2`): a blog app specified as 20 tasks and graded afterwards by 59 Playwright browser
-tests that the agents never see. Every agent runs Sonnet 5.5 on your API key.
+The app is Web-Bench's `fastify-react` project (bytedance/web-bench, Apache-2.0, pinned commit
+`7b31ca2`), the largest project in the benchmark: a full-stack shopping app (Fastify + SQLite
+backend, React client) specified as 20 tasks and graded afterwards by 91 Playwright browser
+tests that the agents never see. (The pilot first used the smaller `react` project; plain Claude
+Code passed 58 of its 59 tests in 8 minutes, too close to the ceiling. See `results/notes.md`.) Every agent runs Sonnet 5.5 on your API key.
 
 Each run stops at **$10 or 90 minutes**, whichever comes first.
 
 Every run is scored three ways:
 
-1. **Does it work:** the 59 hidden tests (`scripts/grade.sh`).
+1. **Does it work:** the 91 hidden tests (`scripts/grade.sh`).
 2. **How fast:** minutes to each task, from one `task-N:` commit per task (`scripts/task_times.py`).
 3. **How good is the code:** free, local static analysis grouped by the ISO/IEC 25010
    maintainability pillars, plus an optional blind design review (`scripts/quality.sh`,
@@ -32,16 +34,19 @@ Every run is scored three ways:
 |---|---|
 | Steps 0 to 4: Console workspace, WSL, installs, setup, grader check | $0 (about 1 to 1.5 hours) |
 | Step 5: smoke test | under $0.10 |
-| `r01-control` | about $2 to $4 |
-| `r02-agent-teams` | about $4 to $10 |
-| `r03-gastown` | about $4 to $10 |
-| `r04-orchestrator` | about $4 to $10 |
-| Grading each run: tests, speed, code quality | $0 |
+| `r01-control` | about $1 to $3 |
+| `r02-agent-teams` | about $2 to $4 |
+| `r03-gastown` | about $8 to $10 (expect it to run into the 90-minute cap) |
+| `r04-orchestrator` | about $4 to $7 |
+| Grading each run: tests, speed, code quality | $0 (30 seconds for a working app, up to 20 minutes for a weak one) |
 | Optional blind design review, all 4 runs (`scripts/judge.sh`) | about $1 to $2 |
-| **Pilot total** | **about $15 to $35**, hard stop at the $40 workspace limit |
+| **Four runs** | **about $15 to $24**, on top of what the workspace has already spent |
 
-Estimates are at Sonnet 5.5 list prices ($2 in / $10 out per million tokens, read Nov 20,
-2026). The Console bill is the real number; the watcher's figure is an estimate.
+These are estimates from short capped test runs on Nov 21, 2026 (see `results/notes.md`), at
+Sonnet 5.5 list prices ($2 in / $10 out per million tokens). Getting to this point cost about
+$11 in calibration, probes and test runs, so check the workspace's remaining room under its
+limit before starting. The Console bill is the real number; the watcher's figure is an estimate
+that has matched it closely so far.
 
 ## How the safety rails work
 
@@ -52,6 +57,11 @@ Estimates are at Sonnet 5.5 list prices ($2 in / $10 out per million tokens, rea
   terminal a wrapper (`bench-bin/claude`) that uses a separate config folder
   (`~/.config/dashboards-eval/claude`), the bench key and Sonnet 5.5. Your normal Claude
   Code, its login and its history are untouched.
+- **Auto mode.** Bench sessions start in Claude Code's auto permission mode with a few extra
+  plain-sentence rules (`scripts/bench-user-settings.json`, merged into the bench config folder by
+  `bench-shell.sh`), so agents are not stopped for approval on routine commands. If auto mode blocks
+  3 actions in a row or 20 in a run it asks a person: answer it and log it in
+  `results/interventions.md`.
 - **Three spend stops:** the per-run watcher (`scripts/cost_watch.py`, $10 / 90 min), the
   Console workspace limit ($40), and you.
 - **No answer key leaks.** Each run starts from Web-Bench's starter files plus a
@@ -111,10 +121,10 @@ accounts).
 bash scripts/check_grader.sh
 ```
 
-This grades Web-Bench's own reference solution. Expect `"tests_passed": 59`. If it isn't 59,
-stop and send me `runs/ref-react/grade/playwright_stderr.log`. It then measures the
+This grades Web-Bench's own reference solution. Expect `"tests_passed": 91`. If it isn't 91,
+stop and send me `runs/ref-fastify-react/grade/playwright_stderr.log`. It then measures the
 reference's code quality as a human-written baseline; expect a last line starting
-`loc=905  functions=99  cc_mean=1.72`.
+`loc=3389  functions=264  cc_mean=2.22`.
 
 ## 5. Smoke test (under $0.10)
 
@@ -152,6 +162,10 @@ Don't run anything else through a bench terminal during a run.
 
 If the watcher hits $10 or 90 minutes, it stops the bench agents itself. Grade what's there.
 
+Before grading, make sure no dev server from the run is still listening (`ss -ltnp | grep -E ':(3005|3211)'`);
+`grade.sh` warns if its test port is taken. Grading takes about 30 seconds when the app works and up
+to about 15 minutes when most tests fail, because each failing test waits out its timeout.
+
 If the watcher still shows **0 model calls** two minutes after agents start working, the
 tool isn't going through the bench wrapper: stop the tool, note it in `results/notes.md`,
 and tell me before going on.
@@ -175,44 +189,75 @@ Same again with `r02-agent-teams` (the script turns Agent Teams on). The lead cr
 
 ## 7. Run 3: Gas Town
 
-Install (once):
+Install (once). `bd` must be the version `gt` was built against: `gt` 1.2.1 uses beads 1.0.0,
+and a newer `bd` leaves the agents repairing database errors instead of working. Check with
+`go version -m ~/go/bin/gt | grep beads`.
 
 ```bash
-# Go 1.26.2+ (https://go.dev/dl/), then:
-sudo bash -c 'curl -L https://github.com/dolthub/dolt/releases/latest/download/install.sh | bash'
+# Go 1.26.2+ (https://go.dev/dl/) and Dolt (https://github.com/dolthub/dolt/releases), then:
 go install github.com/steveyegge/gastown/cmd/gt@latest
-go install github.com/steveyegge/beads/cmd/bd@latest
+# bd 1.0.0 from its release page (building it needs sudo apt install libicu-dev):
+curl -fsSL -o /tmp/bd.tgz https://github.com/gastownhall/beads/releases/download/v1.0.0/beads_1.0.0_linux_amd64.tar.gz
+tar -C /tmp -xzf /tmp/bd.tgz && install -m 755 "$(find /tmp -maxdepth 2 -type f -name bd | head -1)" ~/go/bin/bd
 export PATH="$HOME/go/bin:$PATH"
-git config --global user.name "<your name>"       # skip if already set
-git config --global user.email "<your git email>"
-gt install ~/gt --git
+dolt config --global --add user.name "bench" && dolt config --global --add user.email "bench@localhost"
 ```
 
-Run (both terminals are bench terminals; close any other tmux first with `tmux kill-server`):
+Build a fresh town before every Gas Town run (an old one still points at the last run's repo):
 
 ```bash
-# Terminal B
+cd ~ && rm -rf ~/gt ~/.gt && gt install ~/gt --git
+```
+
+Gas Town needs a git identity for `~/gt`; if you have no global one, set one for that folder only:
+`git config --global 'includeIf.gitdir:~/gt/.path' ~/.config/dashboards-eval/gitconfig-bench`
+(a file holding `[user] name = bench, email = bench@localhost`).
+
+Run. Three bench terminals; Gas Town runs its own tmux server, so other tmux sessions can stay.
+
+```bash
+# Terminal B, in ~/gt
 gt config agent set claude-bench "$DASHBOARDS_EVAL_REPO/bench-bin/claude"
 gt config default-agent claude-bench
 gt config set scheduler.max_polecats 3
-# Terminal A
+# Terminal A, in ~/dashboards-eval
 bash scripts/prepare_run.sh r03-gastown
-python3 -I scripts/cost_watch.py --run-dir runs/r03-gastown --on-cap "gt down || true"
-# Terminal B
+python3 -I scripts/cost_watch.py --run-dir runs/r03-gastown --on-cap "cd ~/gt && gt down --all"
+# Terminal C, in ~/dashboards-eval: answers Claude Code's folder-trust prompt for Gas Town's own worktrees
+bash scripts/gt_trust_watch.sh ~/gt runs/r03-gastown/trust_log.txt
+# Terminal B, in ~/gt
 gt up && gt doctor --fix
-gt rig add webapp "$BENCH_RUNS/r03-gastown/origin.git"
-bash scripts/prompt.sh r03-gastown     # copy this text
-gt mayor attach                        # paste it to the Mayor
+gt rig add webapp "file://$BENCH_RUNS/r03-gastown/origin.git"
+bash ~/dashboards-eval/scripts/prompt.sh r03-gastown     # copy this text
+gt mayor attach                                          # paste it to the Mayor
 ```
 
-`gt feed` in a third terminal shows all agents. When the Mayor says everything is merged:
-Ctrl-C in A, `gt down`, then `bash scripts/grade.sh r03-gastown origin` (Gas Town merges to
-the run's own origin, not your GitHub).
+Three things here differ from Gas Town's defaults, and all three matter:
+
+- The on-cap command must `cd ~/gt` first. `gt down` does nothing outside the town folder, and Gas
+  Town's daemon restarts any agent the watcher stops, so without it the agents keep spending.
+- `gt rig add` needs a `file://` URL for a local repository; a plain path is rejected.
+- Gas Town asks Claude Code to skip all permissions. The bench wrapper overrides that with auto
+  mode, the same rules as the other tools. `gt_trust_watch.sh` answers the folder-trust prompt, for
+  folders under `~/gt` only; copy each line of `trust_log.txt` into `results/interventions.md`.
+
+`gt feed` in another terminal shows all agents. When the Mayor says everything is merged, or the
+watcher stops the run: Ctrl-C in A and C, then
+
+```bash
+cd ~/gt && gt down --all
+tmux -L "$(basename /tmp/tmux-$(id -u)/gt-*)" kill-server    # Gas Town's empty tmux server
+cd ~/dashboards-eval && bash scripts/grade.sh r03-gastown origin
+```
+
+Grade from `origin` for all three scripts (Gas Town merges to the run's own origin, not your
+GitHub). In the test run the Mayor dispatched tasks one at a time and merged one task in 20
+minutes, so expect this run to stop at the 90-minute cap with part of the work done.
 
 ## 8. Run 4: Orchestrator.inc
 
-Install (once): download `agent-orchestrator-linux-x64.deb` from the project's GitHub
-Releases page, then:
+Install (once): download `agent-orchestrator-linux-x64.deb` from the project's GitHub Releases
+page (tested with 0.15.3), then:
 
 ```bash
 sudo apt install ./agent-orchestrator-linux-x64.deb
@@ -227,20 +272,31 @@ bash scripts/prepare_run.sh r04-orchestrator
 agent-orchestrator &
 ```
 
+The app finds the `claude` on its launch PATH, which in a bench terminal is `bench-bin/claude`, so
+its agents bill the bench key and the watcher sees them. There is nothing to set under Settings >
+Harness > Claude Code > Account: the row "Claude Code CLI login, Logged in without a subscription"
+is the bench key. Do not use the "+" next to Subscriptions, do not sign in, and do not accept any
+offer to update or reinstall Claude Code inside the app.
+
 In the app:
-1. Settings > General > Privacy: turn **off** Share usage analytics.
-2. Settings > Harness > Claude Code > Account: add the folder `~/.config/dashboards-eval/claude`
-   and make it the default.
-3. Add project: the folder `runs/r04-orchestrator/repo` (local, no GitHub).
+1. If a project from an earlier run is listed, remove it first.
+2. Settings > General > Privacy: turn **off** Share usage analytics.
+3. Add project: the folder `runs/r04-orchestrator/repo` (local, no GitHub). A "Set up project"
+   dialog opens with Worker agent and Orchestrator agent; leave both on Claude Code. Do not click
+   "Create and start" yet.
 4. Start the watcher in A: `python3 -I scripts/cost_watch.py --run-dir runs/r04-orchestrator`
-5. Open the project's main agent, pick Claude Code, and paste the output of
-   `bash scripts/prompt.sh r04-orchestrator`.
+5. Click **Create and start**. The orchestrator agent opens and waits; nothing is spent yet.
+6. Leave its pickers as they are, model **Sonnet** and mode **Auto**, and record what they show
+   (the test run showed "Sonnet" with "High" beside it). Paste the output of
+   `bash scripts/prompt.sh r04-orchestrator` and send it.
 
-When it says all tasks are merged on main: Ctrl-C in A, quit the app, then
-`bash scripts/grade.sh r04-orchestrator`.
+Workers run in their own worktrees under `~/.ao/data/worktrees/` and are merged into main in the
+run folder locally; no GitHub repository or pull request is needed.
 
-If the app insists on a GitHub repository, stop and tell me; the fallback is a throwaway
-private repo, which changes the setup and goes in `results/notes.md`.
+When it says all tasks are merged on main, or the watcher stops the run: Ctrl-C in A, then **quit
+the app** (its sidebar keeps showing stopped agents as active, and an open session could be
+resumed with no watcher running). Stop any dev servers the workers left behind
+(`ss -ltnp | grep node`), then `bash scripts/grade.sh r04-orchestrator`.
 
 ## 9. After the pilot
 
@@ -268,18 +324,25 @@ day) to the `console_usd` column. The pilot's per-run cost sizes the full study.
 
 ## Known unknowns (inferred, checked during the pilot)
 
-- Gas Town: adding a rig from a local `origin.git` isn't tried yet (`gt down` and
-  `gt config set scheduler.max_polecats` are in its README and source).
-- Orchestrator.inc: the binary name `agent-orchestrator`, using the bench config folder as
-  its Claude account with an API key, and local merges without pull requests are not tried yet.
-- Gas Town and Orchestrator.inc may start Claude Code with permissions skipped. Record what
-  each one did in the scorecard.
-- Small background calls Claude Code makes may not show in transcripts, so the watcher can
-  read a little under the Console.
+Settled by the Nov 21 test runs (details in `results/notes.md`):
+
+- Gas Town accepts a local `origin.git` as a rig, as a `file://` URL. It starts Claude Code with
+  permissions skipped; the bench wrapper replaces that with auto mode.
+- Orchestrator.inc's binary is `agent-orchestrator`, it uses the bench wrapper from its launch
+  PATH with the API key, and it merges locally without pull requests. It ran in auto mode.
+- The watcher's estimate matched the Console closely; auto mode's safety checks did not show up
+  as extra cost.
+
+Still open:
+
 - Gas Town and Orchestrator.inc may not pass the `task-N:` commit rule on to their workers,
   or may squash commits when merging. `task_times.py` then reports missing tasks; note it.
 - Tests the agents write are run once with coverage (Vitest, Jest, or c8 around `npm test`).
   End-to-end tests they write are counted but not run.
+- Task 6 of the spec names the class `.product_quantity`, but the hidden tests look for
+  `.product-quantity`. An agent that follows the spec exactly can pass 89 of 91 at most.
+- Orchestrator.inc's model picker showed "Sonnet" with "High" beside it. Whether "High" changes
+  the model's effort compared with the other tools' default is not checked.
 
 ## Layout
 
@@ -296,6 +359,8 @@ scripts/check_grader.sh free check: grades the reference solution, then its code
 scripts/task_times.py   minutes to each task, from the task-N: commits
 scripts/quality.sh      code quality (ESLint + sonarjs, jscpd, dependency-cruiser, own tests)
 scripts/judge.sh        optional paid blind design review (prompts/judge.md)
+scripts/gt_trust_watch.sh  Gas Town run: answers the folder-trust prompt for its own worktrees
+scripts/bench-user-settings.json  auto mode and its rules for every bench session
 scripts/fill_results.py copies a run's measured numbers into results.csv
 quality/                pinned tool versions and their configs
 docs/code-quality.md    what each quality number means and where its limits come from

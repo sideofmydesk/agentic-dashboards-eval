@@ -6,7 +6,7 @@ res_path, test_dir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 expected = {}
 for f in test_dir.glob("task-*.spec.js"):
     n = int(re.search(r"task-(\d+)", f.name).group(1))
-    expected[n] = len(re.findall(r"^test\(", f.read_text(), flags=re.M))
+    expected[n] = len(re.findall(r"^\s*test\(", f.read_text(), flags=re.M))
 passed = {k: 0 for k in expected}
 try:
     rep = json.loads(res_path.read_text() or "{}")

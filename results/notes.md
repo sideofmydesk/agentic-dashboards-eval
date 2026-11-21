@@ -2,3 +2,375 @@
 
 Anything that differed from README.md during the pilot goes here (a changed command, a tool that needed a workaround).
 
+
+## 2026-11-21, r01-control: started by a Claude Code session, not by Ian
+
+- README and CLAUDE.md say Ian starts every run by hand in a bench terminal. For
+  r01-control Ian asked the helping Claude Code session (running on Windows, outside the
+  bench) to start the smoke test and the run for him. No prompt, cap or script was changed.
+- How: one tmux session named `bench` inside WSL Ubuntu-24.04, each window after
+  `source scripts/bench-shell.sh`. Window `watch` runs
+  `python3 -I scripts/cost_watch.py --run-dir runs/r01-control`; window `run` runs
+  `bash scripts/start_run.sh r01-control`. Keys are sent with `tmux send-keys`.
+- `scripts/prepare_run.sh r01-control` was run by the same helper session earlier
+  (prepared_at 2026-11-21T15:56:10Z), outside a bench terminal, instead of in terminal A.
+- Any first-launch prompt the helper answers (theme, API key, folder trust) is logged in
+  results/interventions.md. The helper does not answer or steer the agent's work.
+- The helper session cannot see the Console, so the smoke test's "a few cents of usage"
+  check is still Ian's to do.
+
+## 2026-11-21, r01-control: permission prompts blocked the agent 19 times (nothing changed yet)
+
+- Observed, not fixed. No prompt, cap or script was changed.
+- The agent wrote almost all code through Bash (heredocs, `python3 -` string replaces,
+  `sed -i`) chained with `cd` and `git commit`, not through the Edit/Write tools. Claude
+  Code 2.1.330 asked for approval on these even though `scripts/run-repo-settings.json`
+  allows `git`, `npm`, `cat`, `sed` and others. Reasons shown: "Contains brace with quote
+  character (expansion obfuscation)", "changes directory before running a version-control
+  command", "Compound command contains cd with a relative file read while a Read() deny
+  rule exists", "This command requires approval" (`python3 -`), "can't be checked before
+  it runs" (background `npm start` + `pkill -f vite`).
+- The helper session approved each one once (never "switch to auto mode", never "don't ask
+  again") and logged each in results/interventions.md: 19 approvals plus the folder-trust
+  prompt and the first-launch prompts.
+- Effect on the numbers: wall time (8.1 min) and every minutes-to-task value include the
+  helper's approval delay, roughly 10 to 20 seconds per prompt. A person approving by hand
+  would likely be slower. Runs 2 to 4 will hit the same prompts, and with several agents
+  the prompts may land on teammates' screens. Decide before r02 whether to keep approving
+  by hand or to change the allow list (a script change, to be written here first).
+- The helper's own log text contained the word "vite", so the agent's `pkill -f vite`
+  killed the helper's wait script once (exit 15). No effect on the run, the watcher or the
+  agent; noted for honesty.
+- The agent set a repo-local git identity (user.name Claude, noreply@anthropic.com) and
+  wrote /tmp/dev.log outside the run folder.
+
+## 2026-11-21, CHANGE: run permission mode acceptEdits -> auto (decided by Ian after r01 attempt 1)
+
+- What: `scripts/run-repo-settings.json`, `"defaultMode": "acceptEdits"` becomes
+  `"defaultMode": "auto"`. The allow and deny lists are unchanged. No prompt or cap changed.
+- Why: in attempt 1 the agent stopped for a human approval 19 times (see the entry above),
+  so wall time and minutes-to-task included the approver's delay. Auto mode lets Claude
+  Code 2.1.330 judge each command itself.
+- Consequence: the first r01-control run was made under acceptEdits with hand approvals.
+  It is kept as `runs/r01-control-attempt1` and as the row `r01-control-attempt1` in
+  results.csv, and is not comparable on time with runs made after this change. r01-control
+  is to be run again under auto mode.
+- Unknown: auto mode's own checks may make model calls that are billed to the bench key
+  but not written to transcripts, so the watcher may read further under the Console.
+
+## 2026-11-21, CHANGE: project react -> fastify-react (decided by Ian after r01 attempt 1)
+
+- Why: plain Claude Code passed 58/59 react tests in 8.1 minutes for about $0.48, so the
+  baseline sits at the ceiling and the multi-agent tools cannot beat it on correctness.
+  `fastify-react` is the largest Web-Bench project at the pinned commit by reference
+  solution size (6,903 source lines vs 1,545 for react; 91 hidden tests vs 59; 20 tasks:
+  5 easy, 5 moderate, 10 challenging). It is a full-stack shop: Fastify + SQLite backend,
+  React + React Router client.
+- The react attempt (`r01-control-attempt1`) becomes a calibration run. All four pilot runs
+  use fastify-react.
+- With the scripts unchanged, `check_grader.sh fastify-react` scored 0/91: npm install
+  fails (peer conflict between vite ^7 and @react-router/dev ~7.5, which pnpm tolerates in
+  Web-Bench's own workspace), the project needs a second test helper
+  (`@web-bench/shop-test-util`), its launcher scripts (`scripts/dev.js`,
+  `scripts/init-db.js`) are not copied, its tasks are in `tasks.yml` not `tasks.jsonl`, and
+  `score.py` counted 71 of the 91 tests (it only counted tests that are not indented).
+- Script changes planned (made after this note):
+  - `prepare_run.sh`, `grade.sh`, `check_grader.sh`: default project fastify-react.
+  - `prepare_run.sh`: also copy the project's `scripts/` folder and `.gitignore` lines, and
+    write `.npmrc` with `legacy-peer-deps=true` so `npm install` works in the starter.
+  - `make_starter.py`: read `tasks.yml` as well as `tasks.jsonl`; drop the shop test helper
+    from package.json; keep the `db` npm script; TASKS.md header says how to install,
+    create the database and start this project, and that task paths are relative to `src/`.
+  - `grade.sh`: the grader's fixed interface now also restores the project's `scripts/`
+    folder and its `start`/`dev`/`db` npm scripts over whatever the agents left (Web-Bench
+    itself never lets agents touch these); installs the shop test helper; retries npm
+    install with `--legacy-peer-deps`; warns if the test port is already in use.
+  - `score.py`: count indented tests too (inside describe blocks).
+  - `check_grader.sh`: grade the reference solution with the starter's package.json, so
+    the check covers the same path a real run takes.
+- Prompt change planned: `prompts/core.md`, one line. "Source root is src/ (entry
+  src/index.html). Run npm install, then npm start to serve it." is wrong for this project
+  and is replaced by a line pointing at TASKS.md for install/database/start, saying task
+  paths are relative to src/, and saying not to change the launcher scripts.
+- Caps unchanged ($10 / 90 minutes).
+
+## 2026-11-21, CHANGE: auto mode is set in the bench user settings, not the run repo's settings
+
+- Claude Code's docs say `"defaultMode": "auto"` is not honoured from a project's
+  `.claude/settings.json`; the session then falls back to the built-in default. In 2.1.330
+  that default is already auto (a bench session in a prepared repo showed "auto mode on"),
+  so the earlier one-line change only worked by accident of the default.
+- Now: `scripts/bench-shell.sh` writes `"permissions": {"defaultMode": "auto"}` into the
+  bench config folder's `settings.json` (`~/.config/dashboards-eval/claude/settings.json`),
+  which every bench session, teammate and worker reads. The `defaultMode` line is removed
+  from `scripts/run-repo-settings.json`; its allow and deny lists are unchanged.
+- Known limit, from the docs: if auto mode blocks 3 actions in a row or 20 in total it
+  pauses and asks a person, and an unattended terminal session then waits. The operator has
+  to watch for that prompt, answer it and log it in interventions.md.
+
+## 2026-11-21, CHANGE: graded snapshot leaves out git-ignored files (found in the free dry run)
+
+- Found: after `npm start`, fastify-react has a built client bundle in `src/public`.
+  `fetch_run_source.sh` copied the whole working folder, so `quality.sh` measured the
+  minified bundle (dry run on the bare starter: 1,034 "functions", cc_max 202,
+  16,515 smells per kloc). Every real run would have had garbage quality numbers.
+- Change: for source `repo`, `fetch_run_source.sh` now copies tracked files plus untracked
+  files that are not git-ignored (the starter's .gitignore lists node_modules/, dist/,
+  public/, test.sqlite, .env). `quality.sh` also drops any `public/` folder from its file
+  list, in case agents commit the bundle. Reference-solution checks (no git repo) are
+  copied as before.
+- Residual: jscpd and dependency-cruiser scan `src/` as a folder, so a committed
+  `src/public` would still affect dup_pct and the module graph. Check for it before
+  trusting those two numbers.
+- Also found: grading an app where most tests fail is slow, because each failing test
+  waits out its timeout. The bare starter took 12.4 minutes to score 0/91. Allow up to
+  about 15 minutes for grade.sh on a weak run.
+
+## 2026-11-21, CHANGE: auto-mode rules for bench sessions (found in a paid probe, about 5 cents)
+
+- Probe: in a throwaway repo (`runs/zz-dry`), a bench session in auto mode was asked to run
+  the command shapes that needed hand approval in r01 attempt 1. The heredoc + cd + git
+  commit, the `python3 -` edit and the background `npm start` + curl + pkill all ran with
+  no prompt. Two things were blocked by auto mode's classifier: `rm -rf src/public`
+  ("Destructive or Unwanted Actions": the folder existed before the session) and
+  `npm install --save zod` ("Unauthorized Access": a package not in package.json).
+- Why it matters: a blocked action is refused and the agent carries on, but 3 blocks in a
+  row or 20 in total make auto mode stop and ask a person.
+- Change: new file `scripts/bench-user-settings.json` holds the bench sessions' user-level
+  settings: `permissions.defaultMode: auto` and four plain-sentence `autoMode.allow`
+  entries plus one `environment` entry (the built-in rules are kept with "$defaults").
+  They allow, inside the run's repository only: deleting or regenerating files, installing
+  npm packages from the public registry, starting and stopping its own local dev servers,
+  and setting a repo-local git identity. `scripts/bench-shell.sh` merges that file into
+  `~/.config/dashboards-eval/claude/settings.json` (replacing the snippet added earlier
+  today). These rules apply to every tool in the pilot equally.
+
+## 2026-11-21, readiness check for fastify-react (all free except two probes, about 8 cents)
+
+- Reference solution through the updated harness: 91/91, three times in a row, about 30
+  seconds each. react still scores 59/59.
+- Bare starter: `npm install` works (4 s, sqlite3 loads), `npm run db` and `npm start`
+  work, home page serves on port 3005. Grading the bare starter gives 0/91 in 12.4 minutes
+  without crashing.
+- Auto mode, second probe after the rules above: deleting `src/public`, a repo-local git
+  identity, `npm install --save zod` and a background dev server all ran with no prompt.
+- Watcher blind spot: the probes' transcripts hold usage records only for the agent's own
+  model calls. Auto mode's classifier calls are not in them, so `cost_watch.py` does not
+  count them. The Console figure is the real cost; expect it above the watcher's.
+- The throwaway run `runs/zz-dry` was deleted. README.md, CLAUDE.md and
+  docs/code-quality.md were updated for the new project and test count.
+
+## 2026-11-21, CHANGE: fewer ways for a run to stall or drift (risk review before r01)
+
+- `bench-bin/claude`: sets `DISABLE_AUTOUPDATER=1`, so Claude Code cannot update itself in
+  the middle of a run or between the four runs (all runs should use 2.1.330).
+- `prepare_run.sh`: gives the run repo a repo-local git identity (bench / bench@localhost),
+  so agents do not have to invent one, and marks the run folder as trusted in the bench
+  config folder (`.claude.json`, `hasTrustDialogAccepted`), so the folder-trust prompt no
+  longer needs a keypress at the start of each run.
+
+## 2026-11-21, CHANGE: bench sessions refuse instead of asking a person (stall removed)
+
+- Probe (about 5 cents, throwaway repo): three commands in a row that auto mode blocks
+  (a remote script piped into a shell, pointed at a host that cannot resolve). With the
+  settings as they were, the third produced "Auto mode needs your confirmation ... 3
+  consecutive actions were blocked" and the session waited for a person.
+- Change: `scripts/bench-user-settings.json` now also sets
+  `permissions.denyInsteadOfPrompting: true`. Repeating the probe, the third command was
+  refused automatically, nothing waited, and the two harmless commands after it ran.
+- Effect on the pilot: no run can wait on a permission prompt any more, and no human
+  approves anything for any tool. An action that would have needed approval is simply
+  refused and the agent has to find another way. Record any "blocked by auto mode" counts
+  seen on screen in the scorecard.
+- Also checked: `/status` in a bench session shows "Auto mode server: Enabled". Per the
+  Claude Code docs that means the safety review runs server-side without separate
+  classifier calls from this machine, so the watcher's blind spot noted above should be
+  small. The Console figure still decides.
+- Also checked: a newly prepared run folder opens with no folder-trust prompt.
+
+## 2026-11-21, pipe test of r02-agent-teams (not a pilot run)
+
+- Ian asked for one short test run per multi-agent tool before the real runs, to prove the
+  whole pipeline (start, agents, auto mode, watcher, stop, grading) on fastify-react.
+- Started by the helper session at 17:21Z with the watcher's flags
+  `--cap 1.5 --minutes 12` (the pilot's $10 / 90 minute caps are unchanged). The prompt
+  and scripts are the pilot's. The run folder is renamed `r02-agent-teams-pipetest` afterwards and
+  is not a result.
+- Result of the r02-agent-teams pipe test (kept as `runs/r02-agent-teams-pipetest`, not a
+  pilot result):
+  - Pipeline: no trust prompt, auto mode on, no permission prompt, 0 actions blocked. The
+    lead did tasks 1-10 itself, then started 3 teammates as background agents in git
+    worktrees under `repo/.claude/worktrees/`. The watcher counted all of them (103 model
+    calls). At $1.50 it sent the stop signal and every bench process exited, mid-merge.
+    Stopped at 5.7 minutes, watcher estimate $1.57 (it checks every 20 s, so it overshoots
+    the cap slightly). No dev server was left running.
+  - Grading the stopped working folder took 72 s: 88/91 tests, 17/20 tasks. task_times saw
+    16/20 task commits (15-18 were merged but not yet committed). Quality ran cleanly.
+  - Benchmark flaw found: task 6 in TASKS.md names the class `.product_quantity`, but the
+    hidden tests look for `.product-quantity` (the reference solution uses the hyphen). An
+    agent that follows the spec exactly fails one test in task 6 and one in task 17, so
+    89/91 is the practical ceiling. It affects every tool equally. Not changed.
+  - Ceiling warning: Agent Teams reached 88/91 in under 6 minutes for about $1.57 before
+    being cut off. fastify-react may still be too easy to separate the tools on
+    correctness; the comparison may again rest on time, cost and code quality.
+
+## 2026-11-21, Gas Town tools installed without sudo (differs from README step 7)
+
+- Ian asked the helper session to install them. README step 7 installs Dolt with a sudo
+  script and assumes Go is already there. Instead: Go from go.dev's official tarball into
+  `~/.local/go`, Dolt from its GitHub release tarball into `~/.local/dolt` (linked at
+  `~/.local/bin/dolt`), then `go install` for `gt` and `bd` into `~/go/bin` as the README
+  says. `~/.bashrc` gets one PATH line for these three folders.
+
+## 2026-11-21, pipe test of r03-gastown (not a pilot run)
+
+- Started by the helper session at 17:37Z with watcher flags
+  `--cap 2 --minutes 15 --on-cap "gt down || true"`. Versions: gt 1.2.1, bd 1.3.4,
+  dolt 2.7.6, Go 1.27.4.
+- Setup problems met before the test: `go install` of bd fails without ICU headers
+  (needs sudo `libicu-dev`), so bd came from its GitHub release binary. `gt install`
+  needed a Dolt identity (set to bench / bench@localhost; git identity for ~/gt only via
+  includeIf) and failed once on a bd schema-migration error (gastownhall/beads#4566);
+  `bd dolt commit` then `gt install ~/gt --git --force` fixed it. bd's anonymous usage
+  metrics were turned off (`bd metrics off`).
+- Gas Town runs its own tmux server, so the helper drives it with tmux commands on that
+  socket instead of `gt mayor attach`, and keeps its own `bench` tmux session.
+- Gas Town pipe test stopped before any work: every bench call returned
+  "API Error: 400 You have reached your specified API usage limits. You will regain access
+  on 2026-12-01 at 00:00 UTC." The spend so far is roughly $2.40, far below the $40
+  workspace limit, so some lower limit is in force in the Console. Nothing was billed for
+  this test. `gt down` and the watcher were stopped; `runs/r03-gastown` was removed so it
+  can be prepared again.
+- Found on the way: (1) Gas Town starts Claude Code through the bench wrapper (bench config
+  folder, Sonnet 5.5), so the watcher will see it. (2) Each Gas Town folder showed the
+  folder-trust prompt; marking `~/gt` as trusted in the bench config removed it for the
+  Mayor, Deacon and boot sessions (child folders inherit). (3) Gas Town's sessions came up
+  in "manual mode", not auto mode. With the bench setting that refuses instead of asking,
+  manual mode would refuse most commands. To be resolved before the Gas Town run.
+
+## 2026-11-21, CHANGE: the bench wrapper starts every session with --permission-mode auto
+
+- Why: Gas Town writes `"defaultMode": "bypassPermissions"` into the settings files of its
+  own session folders. Claude Code 2.1.330 ignores that value from a project file and
+  starts the session in manual mode, where (with the bench refuse-instead-of-ask setting)
+  most commands would be refused. Ian chose to run all four tools under the same auto-mode
+  rules, not to let Gas Town skip permissions.
+- Change: `bench-bin/claude` adds `--permission-mode auto` to every session it starts,
+  unless the caller already passed `--permission-mode` or
+  `--dangerously-skip-permissions`, or is running a Claude Code subcommand or asking for
+  the version or help.
+- Also today: the organisation's monthly spend limit had been set to $40 by mistake (the
+  organisation had already spent more), which blocked every API call during the first Gas
+  Town attempt. Ian corrected it in the Console.
+
+## 2026-11-21, pipe test of r03-gastown (not a pilot run)
+
+- Second attempt, started by the helper session at 17:44Z with watcher flags
+  `--cap 2 --minutes 15 --on-cap "gt down || true"`, after the spend limit was fixed
+  and the wrapper was changed to force auto mode.
+- Gas Town pipe test, findings while running:
+  - `gt rig add webapp <path>` rejects a plain path; it needs
+    `file:///home/.../runs/r03-gastown/origin.git`. README step 7 has to say so.
+  - The Mayor starts in `~/gt/mayor` and could not read the rig in `~/gt/webapp`: Claude
+    Code asks before the first read outside the start folder, and bench sessions refuse
+    instead of asking. Gas Town assumes permissions are skipped, so it never grants this.
+  - CHANGE: `bench-bin/claude` adds `--add-dir ~/gt` for sessions started anywhere under
+    `~/gt` (Gas Town only), and the auto-mode environment sentence in
+    `scripts/bench-user-settings.json` now names the Gas Town rig folders as part of the
+    run. Gas Town was restarted and the prompt sent again inside the same test.
+- Gas Town pipe test, second attempt, result: NOT passing yet. Stopped by the time cap at
+  15.4 min, watcher estimate $1.77. No polecat was started and nothing was merged.
+  - The cap did not stop Gas Town. `--on-cap "gt down || true"` (README step 7) fails when
+    run from `~/dashboards-eval`: `gt down` only works inside the town folder, and
+    `|| true` hid the error. The watcher then signalled 4 bench sessions, but Gas Town's
+    daemon restarted them ("4 still running: stop them by hand"). They ran unwatched for
+    a few minutes (about $0.17 by transcripts) until the helper ran `gt down --all` in
+    `~/gt` and killed Gas Town's tmux server. The on-cap command has to be
+    `cd ~/gt && gt down --all`.
+  - gt 1.2.1 is built against beads v1.0.0, but `bd@latest` is 1.3.4. The Mayor and
+    Deacon spent most of the test repairing database-schema errors between the two.
+    bd is now pinned to v1.0.0 and the town rebuilt from scratch.
+  - The Refinery session sat on a prompt for over 7 minutes. Its folder
+    (`~/gt/webapp/refinery/rig`) is its own git worktree, and folder trust is per git
+    root, so trusting `~/gt` does not cover it. Polecat worktrees will be the same.
+- Gas Town pipe test, third attempt, started 18:03Z: bd 1.0.0, fresh town,
+  watcher `--cap 3 --minutes 20 --on-cap "cd ~/gt && gt down --all"`, rig added with
+  a file:// URL, and a new helper `scripts/gt_trust_watch.sh` answering the folder-trust
+  prompt for Gas Town's own worktrees under ~/gt (each answer logged in
+  `runs/r03-gastown/trust_log.txt`; counts as a standing intervention for this tool).
+
+## 2026-11-21, plan changes confirmed with the pilot's planner (for the write-up)
+
+- Changes from the original plan, both confirmed: (1) the app is Web-Bench `fastify-react`
+  (91 hidden tests), not `react` (59); (2) every tool runs in Claude Code's auto permission
+  mode with the bench rules, not acceptEdits with hand approvals.
+- Same model for all runs (Sonnet 5.5). With 88/91 already reached in a capped test, the
+  comparison rests mainly on time, cost and the code-quality scores.
+- Known ceiling: task 6 of the spec names `.product_quantity` but the hidden tests look
+  for `.product-quantity`, so a spec-following agent can reach 89/91 at most.
+- Gas Town: the trust helper stays. Every answer it gives is logged and counted as an
+  intervention in results/interventions.md.
+- Gas Town pipe test, third attempt, result: the pipes work. Stopped by the 20-minute time
+  cap, watcher estimate $2.04, 190 model calls.
+  - Mayor created the 20 task beads in about a minute, then dispatched them one at a time
+    (it judged that parallel work would conflict). One polecat ("rust") started 4.7 minutes
+    in, in auto mode, in `~/gt/webapp/polecats/rust/webapp`. The Refinery merged task 1 to
+    the run's origin main 8 minutes in; task 2 was on a polecat branch when time ran out.
+  - The cap held: `cd ~/gt && gt down --all` stopped everything, and nothing was running
+    20 seconds later.
+  - Trust helper: one answer (the Refinery's worktree), logged in interventions.md. The
+    polecat's worktree did not ask.
+  - Pace warning: one merged task in 20 minutes. At that rate Gas Town will not finish 20
+    tasks inside the 90-minute cap; expect a partial result for r03.
+  - Before the real r03 run the town must be rebuilt (`rm -rf ~/gt ~/.gt`, then
+    `gt install ~/gt --git`), because the rig "webapp" now points at this test's origin.
+  - Grading from `origin` works: the one merged task scored 3/91 (task 1 fully passing),
+    task_times and quality ran. Grading this nearly empty app took 19.8 minutes, so allow
+    20 minutes for grade.sh on a weak run. Gas Town's empty tmux server was still alive
+    after `gt down --all`; it holds no agents but should be killed
+    (`tmux -L gt-<id> kill-server`) before the next run. Archived as
+    `runs/r03-gastown-pipetest`.
+
+## 2026-11-21, pipe test of r04-orchestrator (not a pilot run)
+
+- Orchestrator.inc 0.15.3, installed by Ian from the .deb (sudo apt), launched by the
+  helper from a bench terminal. Ian turned off "Share usage analytics" (the app now
+  reports opted out) and added the project folder `runs/r04-orchestrator/repo` in the app.
+- README step 8.2 ("add the folder ~/.config/dashboards-eval/claude as the Claude
+  account") does not exist in this version and is not needed: the app's status check shows
+  it resolves Claude Code to `bench-bin/claude` from its launch PATH, signed in by API
+  key. Ubuntu has no other Claude login (no ~/.claude), so nothing else can be billed.
+- Watcher started by the helper at 18:56Z with `--cap 3 --minutes 20`.
+  Ian pastes the prompt into the app's main agent himself.
+- Watcher restarted at 19:08Z (the first start was stopped unused: the app's "Set up project" dialog had not been confirmed).
+- Orchestrator.inc pipe test, result: the pipes work. Stopped by the spend cap at 16.1
+  min, watcher estimate $3.00, 228 model calls.
+  - Setup in the app is "Add project" > pick the folder > "Set up project" dialog (Worker
+    agent and Orchestrator agent both Claude Code) > "Create and start". That creates the
+    orchestrator session, which waits idle for the prompt; nothing is spent until the
+    prompt is sent. Ian pasted the pilot prompt himself.
+  - The app starts Claude Code through `bench-bin/claude` (bench config folder, pilot key,
+    Sonnet 5.5). Sessions recorded permission mode "auto" in their transcripts; no blocked
+    action and no approval request was seen.
+  - One orchestrator plus 12 worker sessions, each worker in its own worktree under
+    `~/.ao/data/worktrees/repo/`, merged locally into main in the run folder. No GitHub
+    repository or pull request was needed. 15 of 20 tasks were on main when the cap hit.
+  - The cap held: the watcher's signal stopped all 4 live sessions, none restarted within
+    60 seconds, and transcripts show no spend after the stop.
+  - Before the real r04 run: remove the project "repo" in the app (and its worktrees under
+    `~/.ao/data/worktrees/repo/`), since the app's project still points at this test.
+  - Graded: 68/91 tests, 13/20 tasks fully passing, 15/20 task commits on main, grading
+    took 6.6 minutes. Zero interventions (Ian confirmed no approval or trust prompt). The
+    app's pickers showed model "Sonnet" with "High" beside it and mode "Auto"; the "High"
+    setting (possibly a reasoning-effort level) is not something the other tools set, so
+    check it against their default before comparing. Five worker dev servers were left
+    listening on ports 3011-3023 and were stopped by hand. Archived as
+    `runs/r04-orchestrator-pipetest`.
+
+## 2026-11-21, README rewritten after the pipe tests (asked for by the pilot's planner)
+
+- "What it costs" now carries estimates from the capped test runs. Step 7 (Gas Town) has
+  the bd 1.0.0 pin, the fresh-town step, the `cd ~/gt && gt down --all` cap command, the
+  `file://` URL for `gt rig add`, and the trust helper. Step 8 (Orchestrator.inc) drops
+  the non-existent "add a config folder" step and describes the real dialogs, the pickers
+  and quitting the app after the watcher stops. "Known unknowns" lists what is now known.

@@ -2,7 +2,7 @@
 
 Pilot for Side of My Desk Research Edition 3: three Claude Code multi-agent tools
 (Agent Teams, Gas Town, Orchestrator.inc) and plain Claude Code each build the same
-Web-Bench app (`react`, 20 tasks, 59 hidden Playwright tests). README.md has the steps.
+Web-Bench app (`fastify-react`, 20 tasks, 91 hidden Playwright tests). README.md has the steps.
 
 Rules for any Claude Code session helping in this repo:
 - Never read, print, copy or ask for the bench API key (`~/.config/dashboards-eval/api-key`).
@@ -12,7 +12,8 @@ Rules for any Claude Code session helping in this repo:
   `scripts/prepare_run.sh`, `scripts/grade.sh`, `scripts/setup_quality.sh`, `scripts/quality.sh`,
   `scripts/task_times.py`, `scripts/fill_results.py`, and filling `results/`.
   `scripts/judge.sh` also spends money: only Ian starts it.
-- Never open, read or copy `vendor/web-bench/projects/react/src` or `.../test` into a run
+- Never open, read or copy `vendor/web-bench/projects/fastify-react/src` or `.../test` (or any
+  other project's `src` or `test`) into a run
   folder: that is the answer key. Only `scripts/grade.sh` uses the tests, after a run.
 - Do not change a prompt, cap or script between runs of the pilot; if something has to
   change, write it in results/notes.md first.

@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "defaultMode": "auto",
+    "denyInsteadOfPrompting": true
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "This session is a benchmark run inside a disposable git repository under ~/dashboards-eval/runs/ (for the Gas Town run: the rig folders under ~/gt, which are clones and worktrees of that repository, plus Gas Town's own state under ~/gt). Every file there was created for this run and can be regenerated. Nothing outside those folders belongs to the run."
+    ],
+    "allow": [
+      "$defaults",
+      "Deleting, overwriting or regenerating files and folders inside the current repository folder is allowed, including build output (src/public, dist), node_modules and the SQLite database file src/test.sqlite: the repository is disposable.",
+      "Installing npm packages from the public npm registry into the current repository (npm install <package>) is allowed, including packages not yet listed in package.json.",
+      "Starting local development servers on localhost, and stopping processes this session started (kill or pkill of its own node, tsx or vite dev servers), is allowed.",
+      "Setting git user.name and user.email for the current repository only (never --global) is allowed."
+    ]
+  }
+}

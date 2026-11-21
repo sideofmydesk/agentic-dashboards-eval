@@ -9,7 +9,17 @@ set -euo pipefail
 RUN="$1"; SRC="$2"; DEST="$3"
 rm -rf "$DEST"
 case "$SRC" in
-  repo)   mkdir -p "$DEST" && tar -C "$RUN/repo" --exclude=node_modules --exclude=.git -cf - . | tar -C "$DEST" -xf - ;;
+  repo)
+    mkdir -p "$DEST"
+    if [ -e "$RUN/repo/.git" ]; then
+      # Tracked files plus untracked ones that are not git-ignored: build output (e.g. src/public),
+      # databases and node_modules stay out, so quality.sh does not measure a minified bundle.
+      (cd "$RUN/repo" && git ls-files -z -co --exclude-standard \
+        | xargs -0 -r sh -c 'for f; do { [ -e "$f" ] || [ -L "$f" ]; } && printf "%s\0" "$f"; done' _ \
+        | tar --null -T - -cf -) | tar -C "$DEST" -xf -
+    else
+      tar -C "$RUN/repo" --exclude=node_modules --exclude=.git -cf - . | tar -C "$DEST" -xf -
+    fi ;;
   origin) git clone -q -b main "$RUN/origin.git" "$DEST" && rm -rf "$DEST/.git" ;;
   *)      git clone -q -b main "$SRC" "$DEST" && rm -rf "$DEST/.git" ;;
 esac
