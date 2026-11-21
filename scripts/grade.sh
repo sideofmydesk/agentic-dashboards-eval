@@ -4,6 +4,7 @@
 #   source = "repo" (default: the run's working folder, after a final commit)
 #          | "origin" (main branch of the run's bare origin.git, e.g. Gas Town after merges)
 #          | a git URL (e.g. the private GitHub repo used by Orchestrator.inc; its main branch)
+# GRADE_TESTS="test/task-1.spec.js test/task-2.spec.js" runs only those test files (history_grade.py).
 set -euo pipefail
 _R=$(cd "$(dirname "$0")/.." && pwd)
 RUN_ID="$1"; SRC=${2:-repo}; PROJECT=${3:-fastify-react}
@@ -54,6 +55,6 @@ if [ -n "$PORT" ] && (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null; then
 fi
 set +e
 IS_EVAL_PRODUCTION=1 EVAL_PROJECT_ROOT=src MAX_TEST_WORKERS=${MAX_TEST_WORKERS:-2} \
-  npx playwright test test/ --reporter=json > "$G/results.json" 2> "$G/playwright_stderr.log"
+  npx playwright test ${GRADE_TESTS:-test/} --reporter=json > "$G/results.json" 2> "$G/playwright_stderr.log"
 set -e
 python3 -I "$HERE/score.py" "$G/results.json" "$P/test" | tee "$G/score.json"

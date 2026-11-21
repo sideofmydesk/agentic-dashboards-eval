@@ -401,3 +401,33 @@ Anything that differed from README.md during the pilot goes here (a changed comm
   so this run is at the 89/91 ceiling. `wall_min` (6.7) includes about 2 minutes between
   the agent finishing and the helper stopping the watcher; the agent's own time is 4.5
   minutes. Grading took 42 seconds.
+
+## 2026-11-21, branch measures-fanout: extra measures and a fan-out round (not for the pilot runs)
+
+- Ian asked whether the current measures can show differences between the tools; they mostly
+  show overhead, because the one app's 20 tasks run one after another. Research and the
+  recommended measures are in the plan Doc, section "Measures that show real differences".
+- This branch adds free measures (scripts/run_metrics.py, scripts/history_grade.py), the
+  fan-out round (scripts/prepare_fanout.sh, scripts/grade_fanout.sh, prompts/f0*.md,
+  prompts/fanout-core.md) and docs/measures.md. It branches from pilot-fastify-react at a56fd7a.
+- Changes to existing scripts, all no-ops for r01 to r04: grade.sh can run a subset of test
+  files (GRADE_TESTS); task_times.py reads "<app> task-N:" commits for fan-out runs and has
+  checkpoints to 180 minutes; prompt.sh and start_run.sh know f01 to f04; make_starter.py tells
+  static projects (no npm start) to serve with npx serve.
+- Tested in a cloud sandbox with a stand-in grader (Playwright can't download Chromium there):
+  prepare_fanout, grade_fanout, task_times, history_grade (a staged merge conflict and a
+  regression were both caught) and run_metrics (on real Claude Code transcripts). Not yet run
+  with the real grader: the first real use should be grade_fanout on a finished f01 run.
+
+## 2026-11-21, decision: the real runs are the fan-out round (f01 to f04)
+
+- Ian's decision ("Fold it in now"): merge branch measures-fanout into pilot-fastify-react,
+  skip the single-app runs r02 to r04, and run the four tools on the fan-out round instead.
+  r01-control stays as the single-app result.
+- Caps for the round: $5 or 90 minutes per run (`cost_watch.py --cap 5`).
+- Added `scripts/after_run.sh` (all free scoring in one command) and fan-out support in
+  `fill_results.py`, plus results.csv columns for the new measures and rows f01 to f04.
+  history_grade.py always grades merges and the point just before each one.
+- Still unverified with the real grader: grading a fan-out run. The first check is
+  `bash scripts/after_run.sh f01-control` after f01. If `grade_fanout.sh` scores an app 0 with
+  errors in `runs/f01-control/app-<app>/grade.log`, stop and note it here before f02.

@@ -1,0 +1,2 @@
+<!-- Agent Teams, fan-out round. Started by scripts/start_run.sh f02-agent-teams (sets CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1). -->
+Create an agent team for this: you are the lead, with exactly 3 teammates. Split the work between them so they don't edit the same files at once, keep task order inside each app, review and merge their work, and make sure the final result is committed on main. Don't add more than 3 teammates.
