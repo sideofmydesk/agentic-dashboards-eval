@@ -77,7 +77,7 @@ Ubuntu terminal, in your Linux home folder (not under `/mnt/c`).
 ## 2. Tools (once, Ubuntu)
 
 ```bash
-sudo apt update && sudo apt install -y git python3 tmux sqlite3 curl build-essential
+sudo apt update && sudo apt install -y git gh python3 tmux sqlite3 curl build-essential
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 source ~/.bashrc && nvm install 22
 npm install -g @anthropic-ai/claude-code
@@ -86,7 +86,12 @@ npx -y playwright@1.57.0 install-deps chromium
 
 ## 3. This repo, Web-Bench and your key (once)
 
+The repo is private, so sign in to GitHub once first (`gh auth login`, pick GitHub.com,
+HTTPS, and log in with a browser).
+
 ```bash
+gh auth login
+gh auth setup-git
 git clone https://github.com/sideofmydesk/agentic-dashboards-eval.git ~/dashboards-eval
 cd ~/dashboards-eval
 mkdir -p ~/.config/dashboards-eval && chmod 700 ~/.config/dashboards-eval
