@@ -1,0 +1,350 @@
+{
+ "run_id": "f03-gastown",
+ "start": "2026-11-22T20:23:46.575888+00:00",
+ "idle_gap_s": 90.0,
+ "wall_min": 33.7,
+ "sessions": 17,
+ "concurrency": {
+  "peak_active_agents": 6,
+  "mean_active_agents": 1.38,
+  "mean_active_while_any_working": 2.9,
+  "minutes_with_2plus_active": 11.6,
+  "busy_agent_min": 46.6,
+  "idle_agent_min": 77.2,
+  "parallel_efficiency": 0.23
+ },
+ "cost": {
+  "total_usd": 5.163,
+  "by_role": {
+   "orchestrator": {
+    "sessions": 9,
+    "cost_usd": 2.7266,
+    "busy_min": 29.7,
+    "model_calls": 376
+   },
+   "worker": {
+    "sessions": 8,
+    "cost_usd": 2.4364,
+    "busy_min": 17.0,
+    "model_calls": 344
+   }
+  },
+  "orchestrator_share": 0.528,
+  "tests_passed": 77,
+  "tests_total": 245,
+  "usd_per_passing_test": 0.0671
+ },
+ "sessions_detail": [
+  {
+   "session": "879132d9-f44e-4ee5-bbc0-874875802edb",
+   "role": "orchestrator",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/mayor",
+   "start_min": 0.2,
+   "end_min": 33.4,
+   "busy_min": 10.0,
+   "idle_min": 23.2,
+   "model_calls": 77,
+   "cost_usd": 0.5184,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "6ca1711e-8cdf-45a2-a1eb-7989a18296d9",
+   "role": "orchestrator",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/deacon",
+   "start_min": 0.2,
+   "end_min": 2.3,
+   "busy_min": 2.1,
+   "idle_min": 0.0,
+   "model_calls": 62,
+   "cost_usd": 0.324,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "93669b1f-5b1c-425b-b0f6-9c8ae7bf6197",
+   "role": "orchestrator",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/deacon/dogs/boot",
+   "start_min": 0.2,
+   "end_min": 0.3,
+   "busy_min": 0.1,
+   "idle_min": 0.0,
+   "model_calls": 2,
+   "cost_usd": 0.0631,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "f52a321d-2f9e-4e04-914a-560c04cbd120",
+   "role": "orchestrator",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/webapp/witness",
+   "start_min": 1.3,
+   "end_min": 33.2,
+   "busy_min": 10.5,
+   "idle_min": 21.5,
+   "model_calls": 76,
+   "cost_usd": 0.5518,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "9296f14e-7939-4f80-838f-1e51981ec3af",
+   "role": "orchestrator",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/webapp/refinery/rig",
+   "start_min": 1.3,
+   "end_min": 33.2,
+   "busy_min": 4.2,
+   "idle_min": 27.7,
+   "model_calls": 91,
+   "cost_usd": 0.8948,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "2ca14ed2-5709-422c-b662-463ed98c7a4d",
+   "role": "worker",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/webapp/polecats/rust/webapp",
+   "start_min": 2.2,
+   "end_min": 5.0,
+   "busy_min": 2.7,
+   "idle_min": 0.0,
+   "model_calls": 59,
+   "cost_usd": 0.3819,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "f6e5c22a-1f20-4d90-9929-dc343b3ae7e4",
+   "role": "orchestrator",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/deacon",
+   "start_min": 2.4,
+   "end_min": 4.0,
+   "busy_min": 1.6,
+   "idle_min": 0.0,
+   "model_calls": 23,
+   "cost_usd": 0.1442,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "77f9886a-4169-4018-b8ff-0803043c1b0c",
+   "role": "worker",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/webapp/polecats/chrome/webapp",
+   "start_min": 2.7,
+   "end_min": 5.4,
+   "busy_min": 2.7,
+   "idle_min": 0.0,
+   "model_calls": 51,
+   "cost_usd": 0.3672,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "c9ad9d19-22c9-4774-b9ad-7c27f98d0679",
+   "role": "worker",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/webapp/polecats/nitro/webapp",
+   "start_min": 2.9,
+   "end_min": 5.0,
+   "busy_min": 2.1,
+   "idle_min": 0.0,
+   "model_calls": 43,
+   "cost_usd": 0.2991,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "fc35326e-38d9-4bd5-90bd-2996ec0d33e7",
+   "role": "orchestrator",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/deacon/dogs/boot",
+   "start_min": 18.0,
+   "end_min": 18.1,
+   "busy_min": 0.1,
+   "idle_min": 0.0,
+   "model_calls": 2,
+   "cost_usd": 0.0609,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "00b3c410-15b1-4313-835e-e6c579739733",
+   "role": "orchestrator",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/deacon",
+   "start_min": 24.1,
+   "end_min": 29.8,
+   "busy_min": 0.9,
+   "idle_min": 4.8,
+   "model_calls": 26,
+   "cost_usd": 0.1633,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "251b7c97-1d6a-4fde-8180-d32e86570c33",
+   "role": "worker",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/webapp/polecats/nitro/webapp",
+   "start_min": 24.6,
+   "end_min": 25.4,
+   "busy_min": 0.8,
+   "idle_min": 0.0,
+   "model_calls": 24,
+   "cost_usd": 0.1216,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "d3f1bbcf-a522-4164-ac74-b7fb51e0c519",
+   "role": "worker",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/webapp/polecats/rust/webapp",
+   "start_min": 24.6,
+   "end_min": 25.5,
+   "busy_min": 0.9,
+   "idle_min": 0.0,
+   "model_calls": 30,
+   "cost_usd": 0.1561,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "a373868f-f00c-4042-ab6e-58fb2c89f5f8",
+   "role": "orchestrator",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/deacon/dogs/alpha",
+   "start_min": 29.5,
+   "end_min": 29.7,
+   "busy_min": 0.2,
+   "idle_min": 0.0,
+   "model_calls": 17,
+   "cost_usd": 0.0061,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "9a032719-3ae4-4c18-bed1-3d69affa6233",
+   "role": "worker",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/webapp/polecats/rust/webapp",
+   "start_min": 30.3,
+   "end_min": 33.7,
+   "busy_min": 3.4,
+   "idle_min": 0.0,
+   "model_calls": 61,
+   "cost_usd": 0.4393,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "b997dc0b-0057-4104-b197-79002759c103",
+   "role": "worker",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/webapp/polecats/nitro/webapp",
+   "start_min": 30.4,
+   "end_min": 33.0,
+   "busy_min": 2.6,
+   "idle_min": 0.0,
+   "model_calls": 43,
+   "cost_usd": 0.3852,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "8995cb9c-6251-41c4-8b41-8d36233057dd",
+   "role": "worker",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/gt/webapp/polecats/chrome/webapp",
+   "start_min": 30.6,
+   "end_min": 32.4,
+   "busy_min": 1.8,
+   "idle_min": 0.0,
+   "model_calls": 33,
+   "cost_usd": 0.286,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  }
+ ],
+ "vs_baseline": {
+  "baseline": "f01-control",
+  "speedup_wall": 0.61,
+  "cost_ratio": 1.9
+ }
+}

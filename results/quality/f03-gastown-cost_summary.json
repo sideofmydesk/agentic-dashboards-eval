@@ -1,0 +1,18 @@
+{
+  "stop_reason": "spend cap",
+  "elapsed_min": 34.0,
+  "cost_usd_estimate": 5.163,
+  "model_calls": 357,
+  "tokens": {
+    "input": 790,
+    "output": 157998,
+    "cache_read": 15450594,
+    "cache_write_5m": 854375,
+    "cache_write_1h": 0
+  },
+  "cost_by_model": {
+    "sonnet": 5.1569,
+    "haiku": 0.0061
+  },
+  "note": "List-price estimate from transcripts. Check against the Console workspace cost page."
+}

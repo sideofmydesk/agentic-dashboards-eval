@@ -614,3 +614,61 @@ Anything that differed from README.md during the pilot goes here (a changed comm
 - Not tried (would be a further change to Gas Town's setup, for Ian and the planner):
   creating the identity bead by hand, adding a "gt-" route, a different gt or bd version,
   or finding what the 2026-11-21 pipe-test town had that a town built today lacks.
+
+## 2026-11-22, f03-gastown: fan-out run, fourth start, with the bd wrapper workaround for gastown #4220
+
+- Started by the helper session at Ian's request at 20:23Z, harness commit 1af7b83.
+  Cause confirmed with no agents running: gt calls bd with BEADS_DOLT_DATA_DIR set, and bd 1.0.0 then
+  looks every bead up in the town database (in ~/gt/webapp, `bd show we-6r1` finds the bead;
+  with that variable set it says "no issue found"). This is the bd 1.0.2 case described in a
+  comment on gastownhall/gastown issue 4220. Fix applied, from that comment: `~/go/bin/bd` is now
+  a small wrapper that unsets BEADS_DOLT_DATA_DIR for every bd command except `init` and `dolt`;
+  the real bd 1.0.0 binary is in `~/.local/libexec/beads/bd`. With it, on the attempt-3 town and
+  no agents, `gt show` finds the rig bead and `gt sling --dry-run` says "Would schedule". The
+  "no route found for prefix gt-" warning still prints but is not fatal. No rename-prefix was
+  needed (routes.jsonl and the rig database both use we-). Steps otherwise as attempt 3: after `gt rig add`, run
+  `gt doctor --rig webapp --fix`, then test `gt sling <bead> webapp --dry-run` on a rig bead
+  before the prompt is sent; if the dry run fails, stop without sending the prompt.
+  The watcher (`--cap 5`, on-cap `cd ~/gt && gt down --all`) is started before the town is
+  rebuilt, so the setup and the check are inside the cap. Everything else as before.
+- WHICH FIX MADE GAS TOWN WORK: the bd wrapper alone. `gt` 1.2.1 calls `bd` with
+  `BEADS_DOLT_DATA_DIR` set; bd 1.0.0 then resolves every bead in the town database, so
+  `gt sling`, `gt show` and the scheduler cannot see a rig's beads (gastownhall/gastown
+  issue 4220, the bd 1.0.2 case in the comment by aviadhahami). The wrapper at
+  `~/go/bin/bd` unsets that variable for every command except `init` and `dolt` and then
+  runs the real binary. Not needed: `bd rename-prefix` (route and rig database already
+  agreed on `we-`), a patched bd from beads PR 4350, and `--hook-raw-bead` (not used).
+  `gt doctor --rig webapp --fix` was also run, as in attempt 3, where it did not help by
+  itself. The "no route found for prefix gt-" warning still prints and is harmless. Why
+  the 2026-11-21 pipe test dispatched without the wrapper is still unexplained.
+- Gate before the prompt: `gt sling we-2ll webapp --dry-run` printed "Would schedule
+  we-2ll → webapp" and `gt show` found the bead, so the prompt was sent at 20:24Z.
+- f03-gastown result: stopped by the spend cap at 34.0 minutes, watcher estimate $5.16
+  over 357 model calls. 77/245 tests (fastify-react 17/91, zustand 14/72, table 46/82),
+  18/60 tasks fully passing. 19 of 61 task commits on origin main (fastify-react 1-5,
+  zustand 1-5, table 1-9), all in order and with their changelog lines; 0 regressions over
+  10 graded points, no merge commits (the Refinery fast-forwards), no conflicts. Another
+  11 task commits were on polecat branches not yet merged (zustand 6 commits, and 5 on a
+  branch whose content was already on main). Against f01-control: 0.6 times the speed
+  and 1.9 times the cost for a third of the tests. Orchestrator-side sessions (Mayor,
+  Deacon, Witness, Refinery, dogs) took 53% of the cost.
+- Interventions: 0. No trust prompt appeared in this run (trust log is empty), no action
+  was blocked by auto mode, and the helper typed nothing into any Gas Town session after
+  the prompt. Effort high in all 17 sessions. One Gas Town "dog" session
+  (`~/gt/deacon/dogs/alpha`) ran in bypassPermissions mode, not auto: it was started in a
+  way the bench wrapper's override did not catch. The planner should know.
+- What happened during the run: the Mayor made 12 beads (4 per app, about 5 tasks each)
+  and slung 3. At about 4 minutes all three polecats had finished their first bead but
+  Gas Town's `gt done` refused to run because of Gas Town's own untracked files in the
+  worktrees. The Witness escalated to the Mayor; the escalation sat undelivered and every
+  session was idle (no spend) from about minute 9 to minute 24. The helper did not press
+  anything. Gas Town then delivered the mail itself, the Mayor sorted it out, the next
+  three beads were slung, and the cap came 9 minutes later.
+- After the cap: `cd ~/gt && gt down --all` (the watcher's on-cap command) stopped
+  everything; transcripts show $0.00 spent after the watcher stopped. One polecat left a
+  dev server on port 3005, which blocked `after_run.sh`; the helper killed it and reran.
+  `after_run.sh` took 40 minutes, because tests for tasks that don't exist wait for their
+  timeout (fastify-react alone 25 minutes).
+- Spend since 2026-11-21 evening by watcher estimates: f01 $2.72, f02 $3.81, f03 failed
+  starts $1.56 + $1.37 + $0.21, f03 $5.16: total $14.83, under Ian's $15 line. Nothing
+  else paid was started.
