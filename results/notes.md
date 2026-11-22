@@ -515,3 +515,77 @@ Anything that differed from README.md during the pilot goes here (a changed comm
   - The table app again has 85 tests run and 82 scored (`init.spec.js`).
   - Failures: fastify-react task 6 (spec flaw) and task 17 (same class name), 13, 19;
     zustand 9, 13, 14 (plus one skipped), 17, 18, 20 (two); table 9 and 19 (two).
+
+## 2026-11-22, f03-gastown: fan-out run (start attempt 1)
+
+- Started by the helper session alone (Ian away) at 13:55Z, harness commit
+  24917b5, following README step 7 from the terminal only: fresh town
+  (`rm -rf ~/gt ~/.gt; gt install ~/gt --git`), max 3 polecats, watcher `--cap 5`
+  (90 minutes) with `--on-cap "cd ~/gt && gt down --all"`, confirmed running before
+  `gt up`. `scripts/gt_trust_watch.sh` answers the folder-trust prompt for Gas Town's own
+  worktrees; each answer is logged and counted as an intervention. The prompt is pasted
+  into the Mayor's session through Gas Town's tmux server instead of `gt mayor attach`.
+- f03-gastown start attempt 1: FAILED, nothing built. Gas Town came up (Mayor, Deacon, then
+  Witness and Refinery; all in auto mode, effort high; no trust prompt appeared, so 0
+  trust answers), and the Mayor planned one bead per app. Then `gt sling` could not find
+  any bead of the rig ("no route found for prefix gt- (bead gt-rig-webapp)", "bead 'we-…'
+  not found"), although `bd show` finds them inside `~/gt/webapp`. The Mayor tried copies
+  at town level (refused: `cross_rig_prefix`), then at about 4 minutes asked the human
+  which of three repairs to make, and waited. No polecat was ever started and origin has
+  only the starter commit. Watcher estimate $1.56 over 119 model calls; most of the later
+  spend is Gas Town's supervisors patrolling.
+- Decisions made without Ian:
+  - Did not answer the Mayor. Choosing a repair for it would be helping the agent, and its
+    options included changing Gas Town's own settings. The helper saw the stall at 26
+    minutes (its wait helper only wakes on the watcher stopping or a 25-minute timer),
+    then shut Gas Town down with `cd ~/gt && gt down --all`; nothing was left running.
+  - Kept the folder as `runs/f03-gastown-attempt1` and will make the one retry Ian allowed,
+    with exactly the same steps and a fresh town. The same steps worked in the pipe test
+    (a polecat was slung and its work merged), so this may not repeat. On the retry the
+    helper checks every 5 minutes and stops as soon as the Mayor is waiting on a question,
+    to avoid paying for idle supervisors. If the retry fails the same way, f03 stops there.
+
+## 2026-11-22, f03-gastown: fan-out run (start attempt 2)
+
+- Started by the helper session alone (Ian away) at 14:24Z, harness commit
+  24917b5, following README step 7 from the terminal only: fresh town
+  (`rm -rf ~/gt ~/.gt; gt install ~/gt --git`), max 3 polecats, watcher `--cap 5`
+  (90 minutes) with `--on-cap "cd ~/gt && gt down --all"`, confirmed running before
+  `gt up`. `scripts/gt_trust_watch.sh` answers the folder-trust prompt for Gas Town's own
+  worktrees; each answer is logged and counted as an intervention. The prompt is pasted
+  into the Mayor's session through Gas Town's tmux server instead of `gt mayor attach`.
+- f03-gastown start attempt 2 (fresh town, same steps): FAILED the same way. The Mayor
+  planned beads, `gt sling` could not find them, the Mayor ran `gt doctor --fix` itself
+  (which moved Claude settings files and edited config, without curing it) and at 4
+  minutes asked the human which workaround to use. The helper stopped Gas Town at 6.8
+  minutes: watcher estimate $1.37 over 99 model calls. No polecat, no trust prompt (0
+  answers), origin has only the starter. Effort high in every Gas Town session, both times.
+- Decision: f03 is stopped here, as Ian instructed for two failed starts. No third try.
+  The two folders are `runs/f03-gastown-attempt1` and `runs/f03-gastown-attempt2`; there
+  is no `runs/f03-gastown`, so the real run can be prepared fresh. The f03 row in
+  results.csv is still empty apart from a note.
+- Why it fails (checked afterwards with every agent stopped, so at no cost): with only the
+  database server running, in `~/gt`, `bd show <we- bead>` inside `~/gt/webapp` finds the
+  bead, but `gt show` and `gt sling --dry-run` say "no route found for prefix gt- (bead
+  gt-rig-webapp)" and "bead not found". `gt doctor --rig webapp` lists, among warnings,
+  "rig-config-sync: 1 missing identity bead" and "routing-mode not set at rig webapp
+  (should be explicit)". So a rig added by `gt rig add` on a fresh town is left without its
+  identity bead and routing mode, and README step 7 runs `gt doctor --fix` before the rig
+  exists, where it cannot repair that. The pipe test on 2026-11-21 used the same versions
+  (gt 1.2.1, bd 1.0.0, dolt 2.7.6) and the same order and did sling a polecat, so the
+  helper cannot say what differs; the fan-out repo itself is not involved.
+- Not tried, for Ian and the planner to decide: running `gt doctor --rig webapp --fix`
+  after `gt rig add` and checking `gt sling <bead> webapp --dry-run` before sending the
+  prompt. The helper did not test it, because `gt doctor --fix` also starts Gas Town's
+  daemon, which starts agents, and the watcher was stopped. In attempt 2 the Mayor's own
+  `gt doctor --fix` did not cure it, so this may not be enough.
+- The helper's wait script for attempt 1 only woke on the watcher stopping or a 25-minute
+  timer, so Gas Town's supervisors idled for about 22 minutes after the Mayor's question.
+  Most of that attempt's $1.56 was spent before the question; the rest is patrol calls.
+- A slip by the helper, no damage: while writing the f03 start script, a quoting error ran
+  part of it in Windows Git Bash instead of saving it. The only command with an effect
+  was `rm -rf ~/gt ~/.gt` against the Windows home folder, where Gas Town was never
+  installed (no gt, go or dolt on Windows). WSL was not touched.
+- Evening spend by watcher estimates: f01 $2.72, f02 $3.81, f03 attempts $1.56 + $1.37,
+  total $9.46, under Ian's $15 line. No cap was reached and the watcher never failed to
+  start. Console limits and the key were not touched.
