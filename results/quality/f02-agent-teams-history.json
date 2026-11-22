@@ -1,0 +1,81 @@
+{
+ "run_id": "f02-agent-teams",
+ "source": "repo",
+ "points_total": 3,
+ "points_graded": 3,
+ "regressions": {
+  "events": 0,
+  "tests_lost": 0,
+  "during_merges": 0,
+  "still_lost_at_end": {},
+  "detail": []
+ },
+ "merges": {
+  "merge_commits": 3,
+  "with_conflicts": 2,
+  "conflicted_files": [
+   "CHANGELOG.md"
+  ],
+  "detail": [
+   {
+    "commit": "1ce3668b73",
+    "conflict": true,
+    "files": [
+     "CHANGELOG.md"
+    ]
+   },
+   {
+    "commit": "db872e40e9",
+    "conflict": true,
+    "files": [
+     "CHANGELOG.md"
+    ]
+   },
+   {
+    "commit": "519020317b",
+    "conflict": false,
+    "files": []
+   }
+  ]
+ },
+ "commits_on_main": 4,
+ "commits_total": 67,
+ "reverts": 0,
+ "untagged_commits_on_main": 3,
+ "conflict_markers_left": [],
+ "points": [
+  {
+   "commit": "519020317bf383e290948d16324652281ea1e6e1",
+   "subject": "Merge table app",
+   "merge": true,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": null
+   },
+   "tasks_done": {}
+  },
+  {
+   "commit": "db872e40e9cab614018323b95d87563ea63ee618",
+   "subject": "Merge zustand app",
+   "merge": true,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": null
+   },
+   "tasks_done": {}
+  },
+  {
+   "commit": "1ce3668b732ac2f4ca1419bdefd3601b147f4063",
+   "subject": "Merge fastify-react app",
+   "merge": true,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": null
+   },
+   "tasks_done": {}
+  }
+ ]
+}

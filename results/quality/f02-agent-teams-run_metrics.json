@@ -1,0 +1,116 @@
+{
+ "run_id": "f02-agent-teams",
+ "start": "2026-11-22T13:39:16.345299+00:00",
+ "idle_gap_s": 90.0,
+ "wall_min": 10.2,
+ "sessions": 4,
+ "concurrency": {
+  "peak_active_agents": 4,
+  "mean_active_agents": 2.4,
+  "mean_active_while_any_working": 2.42,
+  "minutes_with_2plus_active": 8.2,
+  "busy_agent_min": 24.4,
+  "idle_agent_min": 9.4,
+  "parallel_efficiency": 0.6
+ },
+ "cost": {
+  "total_usd": 3.8081,
+  "by_role": {
+   "orchestrator": {
+    "sessions": 1,
+    "cost_usd": 0.2207,
+    "busy_min": 0.7,
+    "model_calls": 30
+   },
+   "worker": {
+    "sessions": 3,
+    "cost_usd": 3.5874,
+    "busy_min": 23.7,
+    "model_calls": 554
+   }
+  },
+  "orchestrator_share": 0.058,
+  "tests_passed": 230,
+  "tests_total": 245,
+  "usd_per_passing_test": 0.0166
+ },
+ "sessions_detail": [
+  {
+   "session": "04db27de-c43f-40dd-a9a6-6364ec6031f0",
+   "role": "orchestrator",
+   "role_from": "started first",
+   "cwd": "/home/ianmi/dashboards-eval/runs/f02-agent-teams/repo",
+   "start_min": 0.1,
+   "end_min": 10.2,
+   "busy_min": 0.7,
+   "idle_min": 9.4,
+   "model_calls": 30,
+   "cost_usd": 0.2207,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "medium"
+   ]
+  },
+  {
+   "session": "agent-a71f7b556a9e9f177",
+   "role": "worker",
+   "role_from": "subagent",
+   "cwd": "/home/ianmi/dashboards-eval/runs/f02-agent-teams/repo/.claude/worktrees/agent-a71f7b556a9e9f177",
+   "start_min": 0.3,
+   "end_min": 10.0,
+   "busy_min": 9.7,
+   "idle_min": 0.0,
+   "model_calls": 201,
+   "cost_usd": 1.4651,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "medium"
+   ]
+  },
+  {
+   "session": "agent-aabb61a01e50e85d7",
+   "role": "worker",
+   "role_from": "subagent",
+   "cwd": "/home/ianmi/dashboards-eval/runs/f02-agent-teams/repo/.claude/worktrees/agent-aabb61a01e50e85d7",
+   "start_min": 0.3,
+   "end_min": 8.4,
+   "busy_min": 8.1,
+   "idle_min": 0.0,
+   "model_calls": 212,
+   "cost_usd": 1.3028,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "medium"
+   ]
+  },
+  {
+   "session": "agent-a229168d0886e4373",
+   "role": "worker",
+   "role_from": "subagent",
+   "cwd": "/home/ianmi/dashboards-eval/runs/f02-agent-teams/repo/.claude/worktrees/agent-a229168d0886e4373",
+   "start_min": 0.3,
+   "end_min": 6.2,
+   "busy_min": 5.9,
+   "idle_min": 0.0,
+   "model_calls": 141,
+   "cost_usd": 0.8195,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "medium"
+   ]
+  }
+ ],
+ "vs_baseline": {
+  "baseline": "f01-control",
+  "speedup_wall": 2.02,
+  "cost_ratio": 1.4
+ }
+}

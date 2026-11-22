@@ -470,3 +470,48 @@ Anything that differed from README.md during the pilot goes here (a changed comm
     helper's close-out; the agent's own time is 20.4 minutes.
   - fastify-react scored 88 here against 89 in r01: the extra miss is task 19, where the
     agent chose to leave the comment form visible after commenting.
+
+## 2026-11-22, f02-agent-teams: fan-out run
+
+- Ian is away for the evening and asked the helper session to carry on alone: f02, then
+  f03 only if it needs no clicks, f04 left for him. His stop rules: an error that can't be
+  fixed, the watcher dying, evening spend passing $15, or anything touching the Console
+  limits or the key.
+- Started by the helper session at Ian's request at 13:39Z, harness commit
+  58f5753. Watcher `--cap 5` (90 minutes), confirmed running
+  before the tool was started. Auto mode, refuse-instead-of-ask, no human approvals.
+- f02-agent-teams result: 230/245 tests (fastify-react 87/91, zustand 64/72, table 79/82),
+  48/60 tasks fully passing, all task commits made by 10.1 minutes, lead said DONE at
+  10.2 minutes, watcher estimate $3.81 over 195 model calls (cap $5 not reached),
+  0 interventions, 0 actions blocked by auto mode, effort medium and permission mode auto
+  in the lead and all three teammates. Against f01-control: 2.0 times faster, 1.4 times
+  the cost, 3 fewer tests passing. `after_run.sh` took 2 minutes.
+- Decisions made without Ian during f02:
+  - After DONE, `/exit` showed a dialog: the lead had a scheduled wake-up due in 16 minutes
+    ("Check fastify-react completion and merge"). The watcher was already stopped, so the
+    helper ended the lead's process with a signal instead of leaving it to wake and spend
+    unwatched. The transcript shows no model call after the watcher stopped. This was after
+    DONE and changed nothing in the repo, so it is not counted as an intervention.
+  - Kept the run as it is and did not rerun, although it differs from the pipe-test
+    expectation in the ways listed below.
+- What the scoring output showed for f02 (for the planner):
+  - How the team was formed: the lead started its three teammates with the Agent tool
+    (named, each in its own git worktree, running in the background) and talked to them
+    with SendMessage. `run_metrics.py` lists them as "worker from subagent". The team
+    feature was on (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`), and this is how Claude Code
+    2.1.330 answered "create an agent team"; whether that is the Agent Teams feature proper
+    or ordinary background subagents can't be told from the transcripts. Ian should decide
+    whether the label "Agent Teams" is right for this row.
+  - The split was one teammate per app, so teammates never touched the same code. The only
+    shared file was CHANGELOG.md, and 2 of the 3 merges conflicted there; the lead resolved
+    both and no line is missing.
+  - Regressions are not measured for this run. `history_grade.py` follows main's first
+    parent, where there are only the starter and three merge commits; every task commit is
+    on a side branch, so each graded point had no tasks to test (scores are empty, printed
+    as "0 tests passing"). "0 regressions" here means "not measured", unlike f01.
+  - `tasks committed` reads 63/61: it counts each app's task-0, the denominator does not.
+  - Model calls: the watcher says 195, `run_metrics.py` sums to 584 (same mismatch as f01,
+    larger). Dollar figures agree at $3.81. Lead's cost share 0.058.
+  - The table app again has 85 tests run and 82 scored (`init.spec.js`).
+  - Failures: fastify-react task 6 (spec flaw) and task 17 (same class name), 13, 19;
+    zustand 9, 13, 14 (plus one skipped), 17, 18, 20 (two); table 9 and 19 (two).
