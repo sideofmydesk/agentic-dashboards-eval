@@ -589,3 +589,28 @@ Anything that differed from README.md during the pilot goes here (a changed comm
 - Evening spend by watcher estimates: f01 $2.72, f02 $3.81, f03 attempts $1.56 + $1.37,
   total $9.46, under Ian's $15 line. No cap was reached and the watcher never failed to
   start. Console limits and the key were not touched.
+
+## 2026-11-22, f03-gastown: fan-out run, third start, with the fix Ian asked to try
+
+- Started by the helper session at Ian's request at 18:50Z, harness commit f998ce4.
+  Change from README step 7, on Ian's instruction: after `gt rig add`, run
+  `gt doctor --rig webapp --fix`, then test `gt sling <bead> webapp --dry-run` on a rig bead
+  before the prompt is sent; if the dry run fails, stop without sending the prompt.
+  The watcher (`--cap 5`, on-cap `cd ~/gt && gt down --all`) is started before the town is
+  rebuilt, so the setup and the check are inside the cap. Everything else as before.
+- Result: the fix did NOT work, and the prompt was not sent. `gt doctor --rig webapp --fix`
+  fixed five things (routing.mode set to explicit, custom statuses, dolt config, git
+  exclude, refinery structure) but still reports "rig-config-sync: 1 missing identity
+  bead(s)" as a warning it does not repair. The dry run on the rig's existing bead then
+  failed exactly as before: `gt sling we-6r1 webapp --dry-run` printed "no route found
+  for prefix gt- (bead gt-rig-webapp)" and exited 1, and `gt show we-6r1` said "no issue
+  found". So the missing piece is the rig identity bead `gt-rig-webapp`, which neither
+  `gt rig add` nor `gt doctor --fix` creates here; setting routing.mode is not enough.
+- The helper then shut Gas Town down (`cd ~/gt && gt down --all`), stopped the watcher and
+  checked nothing was left running. The Mayor received no prompt and asked nothing; no
+  trust prompt appeared. Watcher estimate for this start: $0.21 over 16 model calls, 1.2 minutes, all of it Gas
+  Town's own sessions starting up and patrolling. Folder kept as
+  `runs/f03-gastown-attempt3`; there is no `runs/f03-gastown`.
+- Not tried (would be a further change to Gas Town's setup, for Ian and the planner):
+  creating the identity bead by hand, adding a "gt-" route, a different gt or bd version,
+  or finding what the 2026-11-21 pipe-test town had that a town built today lacks.
