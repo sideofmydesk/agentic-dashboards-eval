@@ -672,3 +672,58 @@ Anything that differed from README.md during the pilot goes here (a changed comm
 - Spend since 2026-11-21 evening by watcher estimates: f01 $2.72, f02 $3.81, f03 failed
   starts $1.56 + $1.37 + $0.21, f03 $5.16: total $14.83, under Ian's $15 line. Nothing
   else paid was started.
+
+## 2026-11-23, f04-orchestrator: fan-out run
+
+- Ian raised the total spend line since the 21st from $15 to $20 ($14.83 spent by watcher
+  estimates before this run), so this run's $5 cap fits.
+- Set up by the helper session at 00:07Z, harness commit 8cfbc6b; Ian does the
+  clicks in the app and pastes the prompt. Changes from README step 8, for safety: the
+  watcher (`--cap 5`) is started before the app is opened, not just before "Create and
+  start", because the app still lists the 13 stopped sessions of the pipe test and one
+  could be resumed; and the old project "repo" is removed by the helper with the app's own
+  command line (`ao project rm`) instead of by a click. The run's own time is counted from
+  the first model call, not from the watcher's start.
+- Clean-up before the run, by the helper: `ao project rm repo -y` removed the pipe test's
+  project (the app archives it; its 13 stopped sessions stay in the app's history, all
+  terminated). The pipe test's worktrees were moved, not deleted, from
+  `~/.ao/data/worktrees/repo/` to `runs/r04-orchestrator-pipetest/ao-worktrees/`. The
+  watcher was running throughout and counted 0 model calls; no Claude Code process was
+  started by opening the app.
+- Ian added the project and clicked "Create and start" at 00:18Z, and pasted the prompt at
+  00:22:56Z (the helper put it on the Windows clipboard twice at his request). He reports
+  the pickers showed "Sonnet High" and that he clicked no approval or trust prompt.
+  Interventions: 0. The app's records show one human message to the orchestrator (the
+  prompt); every later message to it was the app's own worker report.
+- f04-orchestrator result: 236/245 tests (fastify-react 89/91, zustand 66/72, table 81/82),
+  52/60 tasks fully passing, 61/61 task commits on the run folder's main, changelog
+  complete with no duplicates. Watcher estimate $3.23 over 182 model calls; the $5 cap was
+  not reached. 0 regressions over 31 graded points, 0 merge commits (workers rebased onto
+  main and fast-forwarded), 0 conflicts. The orchestrator started 3 workers, one per app,
+  24 seconds after the prompt. All task commits were on main 11.7 minutes after the prompt
+  and the orchestrator said DONE at 00:39:50Z, 16.9 minutes after the prompt. Before that
+  it noticed table task-2 had no commit of its own and had the table worker add one.
+  Against f01-control: 1.2 times the speed and 1.2 times the cost.
+- Sessions: 1 orchestrator (effort high, $0.24, 7% of the cost), 3 workers (effort medium,
+  $0.94 to $1.03 each), and 3 one-call sessions the app runs to title its chats (effort
+  low, $0.01 each). Permission modes recorded in the transcripts:      21 "permissionMode":"auto" .
+  Ian did not report the mode picker; the orchestrator process was started with
+  `--permission-mode auto`.
+- Timing columns corrected by hand in results.csv, because the scripts count from the
+  watcher's start, which was 15.0 minutes before the prompt: `after_run.sh` wrote
+  stop_reason "time cap", wall_min 90.4, minutes_to_all_tasks_committed 26.8 and
+  speedup_vs_control 0.57. The row now has "stopped by operator (run finished)", 16.9
+  (prompt to DONE), 11.7, and 1.21 (f01's 20.4 agent minutes over 16.9). Not corrected:
+  `mean_active_agents` 0.65 and the busy/idle minutes in run_metrics.json, which still
+  include the 15 idle minutes before the prompt, and `peak_agents` 7, which counts the 3
+  title sessions. The files copied to results/quality are as the scripts wrote them.
+- After the run: the orchestrator made two more calls at 00:44Z (a second DONE), then
+  nothing. The watcher ended on its own 90-minute timer at 01:38Z. Ian closed the app's
+  window, which left the app and its daemon running in the background until 02:25Z with
+  no watcher; transcripts show no model call after 00:44:07Z, so nothing was spent
+  unwatched. The helper stopped the app with a terminate signal (Ctrl-C did nothing); it
+  was not the app's own Quit. No dev server was left listening. The README should say
+  that closing the window does not quit the app. `after_run.sh` took 27 minutes, graded
+  from the run folder's repo because the app merges locally and never pushes to origin.git.
+- Spend since 2026-11-21 evening by watcher estimates: $14.83 before this run plus $3.23:
+  total $18.06, under Ian's $20 line.
