@@ -841,3 +841,41 @@ Anything that differed from README.md during the pilot goes here (a changed comm
   can run with its normal $5 cap after a fresh f07 at $10 ($7.29 spent so far, $17.29 if
   f07 uses its whole cap). Caps unchanged. Nothing is to be started until Ian says the
   Console credit has been added.
+
+## 2026-11-25, f07-gastown: two more starts refused by the API after Ian added credit (attempts 2 and 3)
+
+- Ian reported a Console credit balance of $120.71 and asked for one tiny test call with
+  the runs' key and environment before restarting. The test call (`claude -p` through
+  `bench-bin/claude`, 16:53:03Z) returned "OK", so f07 was started from scratch with the
+  $10 watcher, same steps as before (fresh town, bd wrapper, dry-run gate passed).
+- Attempt 2 (prompt sent 16:53:40Z) and attempt 3 (prompt sent 16:57:09Z): the first model
+  call of the Mayor, the Deacon and the boot dog was refused each time with "Your credit
+  balance is too low to access the Anthropic API" (HTTP 400, real request ids, e.g.
+  req_011ChPzfHEQmFQr5ZzxnmPEZ). No call succeeded; the watcher counted $0.00 both times.
+  The helper stopped the watcher and shut Gas Town down both times. Folders:
+  `runs/f07-gastown-attempt2` and `runs/f07-gastown-attempt3`. Nothing scored.
+- What the helper found, with small test calls in a scratch folder (`~/.cache/keytest`),
+  all through `bench-bin/claude` with the same key file:
+  - Non-interactive calls succeed every time: `claude -p` at 16:53:03Z, 16:55:55Z,
+    16:56:21Z (from `~/gt/mayor`, Gas Town PATH), 16:59:32Z (effort high), 16:59:34Z,
+    17:02:53Z, and stream-json input/output mode (the way Orchestrator.inc starts Claude
+    Code) at 17:03:37Z, which reports `apiKeySource: ANTHROPIC_API_KEY`.
+  - Interactive sessions are refused every time: a plain `claude "Reply OK"` in tmux at
+    17:01:03Z and 17:02:23Z got the same 400, for the Haiku session-title request and the
+    Sonnet request alike (request ids req_011ChQ1LPBBDYsB5wC6tzZMy and
+    req_011ChQ1LPgvqPJTQgVKmqx9a). Gas Town's sessions are interactive sessions.
+  - Not the cause: Gas Town itself (reproduced without it), the folder, effort high, a
+    key or key helper in any Gas Town or bench settings file (none), an
+    ANTHROPIC_API_KEY already in the helper's shell (none). The live Gas Town sessions
+    had the bench config folder, Sonnet 5.5 and auto mode as in round 1.
+  - The one visible difference between the two kinds of request is the client's billing
+    attribution header (`cc_entrypoint=cli` for interactive, `sdk-cli` for the rest), and
+    interactive mode logs "Org fast mode: enabled" where the others log that fast mode is
+    not available. Why the API refuses one and serves the other is not known.
+  - Not determined: which organization and workspace the key belongs to. Nothing the
+    helper may read reports it (the bench config caches no organization, the debug logs
+    name none), and the helper does not read the key. A further check of the key file's
+    shape was refused by the helper's own permission system and not pursued.
+- Cost of the test calls: about $0.12 by Claude Code's own figures, outside any watcher
+  window. Round 2 spend by watcher is unchanged at $7.29 (f05 $2.13, f06 $3.44, f07
+  attempt 1 $1.72, attempts 2 and 3 $0.00). f07 and f08 are waiting for Ian.
