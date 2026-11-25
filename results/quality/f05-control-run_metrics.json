@@ -1,0 +1,51 @@
+{
+ "run_id": "f05-control",
+ "start": "2026-11-25T01:16:24.868678+00:00",
+ "idle_gap_s": 90.0,
+ "wall_min": 15.8,
+ "sessions": 1,
+ "concurrency": {
+  "peak_active_agents": 1,
+  "mean_active_agents": 0.99,
+  "mean_active_while_any_working": 1.0,
+  "minutes_with_2plus_active": 0.0,
+  "busy_agent_min": 15.7,
+  "idle_agent_min": 0.0,
+  "parallel_efficiency": 0.99
+ },
+ "cost": {
+  "total_usd": 2.1293,
+  "by_role": {
+   "orchestrator": {
+    "sessions": 1,
+    "cost_usd": 2.1293,
+    "busy_min": 15.7,
+    "model_calls": 146
+   }
+  },
+  "orchestrator_share": 1.0,
+  "tests_passed": 234,
+  "tests_total": 245,
+  "usd_per_passing_test": 0.0091
+ },
+ "sessions_detail": [
+  {
+   "session": "1ecfbf39-9750-41c2-8e4a-16f5ebb545f0",
+   "role": "orchestrator",
+   "role_from": "started first",
+   "cwd": "/home/ianmi/dashboards-eval/runs/f05-control/repo",
+   "start_min": 0.1,
+   "end_min": 15.8,
+   "busy_min": 15.7,
+   "idle_min": 0.0,
+   "model_calls": 146,
+   "cost_usd": 2.1293,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "medium"
+   ]
+  }
+ ]
+}

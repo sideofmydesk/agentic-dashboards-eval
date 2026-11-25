@@ -784,3 +784,17 @@ Anything that differed from README.md during the pilot goes here (a changed comm
     the dry-run gate before the prompt. For Orchestrator.inc the run's watcher is started
     just before Ian clicks "Create and start", after the app has been opened and cleaned
     under a separate set-up watcher, so the timing columns need no hand correction.
+
+## 2026-11-25, f05-control: fan-out run, round 2
+
+- Started by the helper session at Ian's request at 01:16Z, harness commit
+  44d6bc8. Watcher `--cap 5` (90 minutes), confirmed running
+  before the tool was started. Auto mode, refuse-instead-of-ask, no human approvals.
+- f05-control result: 234/245 tests (fastify-react 88/91, zustand 67/72, table 79/82),
+  51/60 tasks fully passing, 61/61 task commits by 15.6 minutes, watcher estimate $2.13
+  over 76 model calls (cap $5 not reached), 0 interventions, 0 actions blocked by auto
+  mode, effort medium, permission mode auto, 0 regressions. The agent said DONE at 15.8
+  minutes and left no server running. Round 1's control (f01) was 233/245 in 20.4 minutes
+  for $2.72. `after_run.sh` took 31 minutes, run with `BENCH_BASELINE=f05-control`.
+  `changelog.duplicates` lists "zustand 13" (fix commits labelled as the prompt asks).
+  `graded_from` was filled by hand (repo).
