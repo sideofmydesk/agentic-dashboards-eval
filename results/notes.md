@@ -815,3 +815,11 @@ Anything that differed from README.md during the pilot goes here (a changed comm
   worktree, in the background) and no other team tool; no SendMessage, no team config,
   `teams/` still empty. The lead cost $0.13 (4% of the run). This time it left no
   scheduled wake-up, so `/exit` closed it cleanly. `after_run.sh` took 4 minutes.
+
+## 2026-11-25, : fan-out run, round 2
+
+- Started by the helper session at Ian's request at 02:24Z, harness commit .
+  Same steps as the fourth start of f03: watcher first (on-cap ), fresh
+  town, max 3 polecats, , , the bd wrapper for gastown
+  issue 4220 still in place, dry-run gate before the prompt. One change, approved by Ian: the
+  watcher cap is 0 for this run so Gas Town can finish. Round 2 spend before this run: .57.
