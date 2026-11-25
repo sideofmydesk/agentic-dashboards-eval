@@ -837,3 +837,7 @@ Anything that differed from README.md during the pilot goes here (a changed comm
   nothing about Gas Town. 0 interventions, 0 trust prompts.
 - Round 2 spend so far by watcher: f05 $2.13, f06 $3.44, this attempt $1.72: $7.29.
   Waiting for Ian to add credit before f07 is started again and before f08.
+- 2026-11-25: Ian raised the round 2 stop line from $20 to $22.50 by watcher, so that f08
+  can run with its normal $5 cap after a fresh f07 at $10 ($7.29 spent so far, $17.29 if
+  f07 uses its whole cap). Caps unchanged. Nothing is to be started until Ian says the
+  Console credit has been added.
