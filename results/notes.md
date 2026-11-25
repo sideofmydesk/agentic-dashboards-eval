@@ -816,10 +816,24 @@ Anything that differed from README.md during the pilot goes here (a changed comm
   `teams/` still empty. The lead cost $0.13 (4% of the run). This time it left no
   scheduled wake-up, so `/exit` closed it cleanly. `after_run.sh` took 4 minutes.
 
-## 2026-11-25, : fan-out run, round 2
+## 2026-11-25, f07-gastown: fan-out run, round 2 (attempt 1, stopped by the API account)
 
-- Started by the helper session at Ian's request at 02:24Z, harness commit .
-  Same steps as the fourth start of f03: watcher first (on-cap ), fresh
-  town, max 3 polecats, , , the bd wrapper for gastown
-  issue 4220 still in place, dry-run gate before the prompt. One change, approved by Ian: the
-  watcher cap is 0 for this run so Gas Town can finish. Round 2 spend before this run: .57.
+- Started by the helper session at Ian's request at 02:24Z, harness commit 423bd3c.
+  Same steps as the fourth start of f03: watcher first (on-cap `cd ~/gt && gt down --all`),
+  fresh town, max 3 polecats, `gt rig add`, `gt doctor --rig webapp --fix`, the bd wrapper
+  for gastown issue 4220 still in place, dry-run gate before the prompt. One change,
+  approved by Ian: the watcher cap is $10 for this run so Gas Town can finish. Round 2
+  spend before this run: $5.57. (This entry was first written garbled by a quoting mistake
+  in the helper's start script and was rewritten here.)
+- Stopped by the API account, not by the run: the dry-run gate passed ("Would schedule
+  we-171"), the prompt went to the Mayor at 02:24:52Z, the Mayor planned the work and three
+  polecats started (fastify-react and zustand were on task 6, table on task-0). At about
+  02:26Z every session's next model call was refused with "Credit balance too low. Add
+  funds: https://platform.claude.com/settings/billing". Nothing had been merged to main.
+  The helper did not touch the Console or the key. It stopped the watcher at 7.5 minutes
+  ($1.72, 121 model calls), shut Gas Town down (`gt down --all`, no sessions left, $0.00
+  after the watcher stopped), stopped two dev servers the polecats left on ports 3005 and
+  3007, and moved the run folder to `runs/f07-gastown-attempt1`. Not scored: it says
+  nothing about Gas Town. 0 interventions, 0 trust prompts.
+- Round 2 spend so far by watcher: f05 $2.13, f06 $3.44, this attempt $1.72: $7.29.
+  Waiting for Ian to add credit before f07 is started again and before f08.
