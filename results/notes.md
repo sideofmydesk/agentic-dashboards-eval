@@ -798,3 +798,20 @@ Anything that differed from README.md during the pilot goes here (a changed comm
   for $2.72. `after_run.sh` took 31 minutes, run with `BENCH_BASELINE=f05-control`.
   `changelog.duplicates` lists "zustand 13" (fix commits labelled as the prompt asks).
   `graded_from` was filled by hand (repo).
+
+## 2026-11-25, f06-agent-teams: fan-out run, round 2
+
+- Started by the helper session at Ian's request at 02:06Z, harness commit
+  24a76fb. Watcher `--cap 5` (90 minutes), confirmed running
+  before the tool was started. Auto mode, refuse-instead-of-ask, no human approvals.
+- f06-agent-teams result: 236/245 tests (fastify-react 89/91, zustand 66/72, table 81/82),
+  52/60 tasks fully passing, 61/61 task commits by 10.7 minutes, lead said DONE at 11.0
+  minutes, watcher estimate $3.44 over 174 model calls (cap $5 not reached). 0
+  interventions, nothing blocked by auto mode, effort medium in all 4 sessions. 0
+  regressions, 2 merge commits, 0 conflicts, changelog complete with no duplicates.
+  Against f05-control: 1.44 times the speed and 1.62 times the cost. Round 1's f02 was
+  230/245 in 10.2 minutes for $3.81.
+- Same shape as f02: the lead made 3 `Agent` calls (one teammate per app, each in a
+  worktree, in the background) and no other team tool; no SendMessage, no team config,
+  `teams/` still empty. The lead cost $0.13 (4% of the run). This time it left no
+  scheduled wake-up, so `/exit` closed it cleanly. `after_run.sh` took 4 minutes.

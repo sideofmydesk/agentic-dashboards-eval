@@ -1,0 +1,368 @@
+{
+ "run_id": "f06-agent-teams",
+ "source": "repo",
+ "points_total": 23,
+ "points_graded": 13,
+ "regressions": {
+  "events": 0,
+  "tests_lost": 0,
+  "during_merges": 0,
+  "still_lost_at_end": {},
+  "detail": []
+ },
+ "merges": {
+  "merge_commits": 2,
+  "with_conflicts": 0,
+  "conflicted_files": [],
+  "detail": [
+   {
+    "commit": "c6ef8c4b92",
+    "conflict": false,
+    "files": []
+   },
+   {
+    "commit": "5477a830f9",
+    "conflict": false,
+    "files": []
+   }
+  ]
+ },
+ "commits_on_main": 24,
+ "commits_total": 64,
+ "reverts": 0,
+ "untagged_commits_on_main": 2,
+ "conflict_markers_left": [],
+ "points": [
+  {
+   "commit": "7ef2b2e49bd60593706981d4516a7b3ff48294a7",
+   "subject": "table task-0: init page with .table, 1 thead row x 3 th, 2 tbody rows x 3 td, in",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": null
+   },
+   "tasks_done": {
+    "table": 1
+   }
+  },
+  {
+   "commit": "e051ac82e490538d32abf8ca5cc82970fa858205",
+   "subject": "table task-2: row context menu items insert above/below and delete row",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4"
+    }
+   },
+   "tasks_done": {
+    "table": 3
+   }
+  },
+  {
+   "commit": "58f48c82981e76c10404a78a974d3aa0b7ce623a",
+   "subject": "table task-4: click selects a cell (class selected); selection helpers in common",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 5
+   }
+  },
+  {
+   "commit": "8fb21b422a3b230950384fd8d4edba42fd631319",
+   "subject": "table task-6: Tab / Shift+Tab move selection with wraparound",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4"
+    }
+   },
+   "tasks_done": {
+    "table": 7
+   }
+  },
+  {
+   "commit": "2b7bb34776d31b41722d8e7cc6632ec6189d5733",
+   "subject": "table task-8: Delete/Backspace clears selected cells content",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4"
+    }
+   },
+   "tasks_done": {
+    "table": 9
+   }
+  },
+  {
+   "commit": "fc528323b6f803cc727afe87c8852f5fa7107fbf",
+   "subject": "table task-10: drag with left button to select a rectangle; common/mouse.js",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5"
+    }
+   },
+   "tasks_done": {
+    "table": 11
+   }
+  },
+  {
+   "commit": "7a636d69f58ecaed1387043f792a1fcb0e6d99bf",
+   "subject": "table task-12: Enter edits the selected cell, Escape returns to readonly selecte",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2"
+    }
+   },
+   "tasks_done": {
+    "table": 13
+   }
+  },
+  {
+   "commit": "263616ec02f320c2df659a37490dd8f51fb6352c",
+   "subject": "table task-14: copy/paste multi-cell blocks, extending rows and cols as needed",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 15
+   }
+  },
+  {
+   "commit": "056289bbb4882ea46d6de3460b45d1d980665f35",
+   "subject": "table task-16: drag thead cell right lines to resize cols (min 80px)",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 17
+   }
+  },
+  {
+   "commit": "9b555741201b69e1bda0521b46bbebbfe0ff58d4",
+   "subject": "table task-18: drag a selected col to move it before/after the target",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 19
+   }
+  },
+  {
+   "commit": "0ec5ee6e3f1270a2a48de4e7a2cd98f1fa3029f3",
+   "subject": "table task-20: Sort menu item toggles descending then ascending per col",
+   "merge": false,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "4/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21
+   }
+  },
+  {
+   "commit": "5477a830f93becb74cb99cffa30f51401bee92d3",
+   "subject": "Merge branch 'worktree-agent-a71bf9bfe646ff43b'",
+   "merge": true,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "4/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21
+   }
+  },
+  {
+   "commit": "c6ef8c4b92a79441fd47f7200abbe470597857ff",
+   "subject": "Merge branch 'worktree-agent-a2f56c602a4d51715'",
+   "merge": true,
+   "scores": {
+    "fastify-react": null,
+    "zustand": null,
+    "table": {
+     "task-1": "3/3",
+     "task-2": "4/4",
+     "task-3": "4/4",
+     "task-4": "3/3",
+     "task-5": "7/7",
+     "task-6": "4/4",
+     "task-7": "9/9",
+     "task-8": "4/4",
+     "task-9": "5/6",
+     "task-10": "5/5",
+     "task-11": "3/3",
+     "task-12": "2/2",
+     "task-13": "2/2",
+     "task-14": "3/3",
+     "task-15": "5/5",
+     "task-16": "3/3",
+     "task-17": "5/5",
+     "task-18": "3/3",
+     "task-19": "4/4",
+     "task-20": "3/3"
+    }
+   },
+   "tasks_done": {
+    "table": 21
+   }
+  }
+ ]
+}

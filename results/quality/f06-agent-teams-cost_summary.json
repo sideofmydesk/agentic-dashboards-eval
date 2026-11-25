@@ -1,0 +1,17 @@
+{
+  "stop_reason": "stopped by operator (run finished)",
+  "elapsed_min": 12.8,
+  "cost_usd_estimate": 3.4449,
+  "model_calls": 174,
+  "tokens": {
+    "input": 354,
+    "output": 176610,
+    "cache_read": 9073942,
+    "cache_write_5m": 308298,
+    "cache_write_1h": 0
+  },
+  "cost_by_model": {
+    "sonnet": 3.4449
+  },
+  "note": "List-price estimate from transcripts. Check against the Console workspace cost page."
+}
