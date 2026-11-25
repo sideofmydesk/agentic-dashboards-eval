@@ -727,3 +727,60 @@ Anything that differed from README.md during the pilot goes here (a changed comm
   from the run folder's repo because the app merges locally and never pushes to origin.git.
 - Spend since 2026-11-21 evening by watcher estimates: $14.83 before this run plus $3.23:
   total $18.06, under Ian's $20 line.
+
+## 2026-11-24, Console figures, the Agent Teams label, and round 2 (asked for by Ian)
+
+- Console figures from Ian for the pilot key, by UTC day: Nov 21 about $12.60, Nov 22 about
+  $12.30, Nov 23 about $3.20; $28.22 in total. Ian read this as about $10 more than the
+  watcher's $18.06. It is not a watcher shortfall: the $18.06 was only the f01 to f04 runs
+  and the failed f03 starts, and left out the Nov 21 pipe tests. Pricing every transcript in
+  the bench config folder at the watcher's rates, by UTC day of each model call, gives
+  Nov 21 $12.57 (838 calls), Nov 22 $12.11 (786 calls), Nov 23 $3.23 (182 calls): $27.90
+  in total, within about 1% of the Console ($0.32 lower over three days; the day figures
+  from Ian are rounded and sum to $28.10).
+  - Nov 21 by watcher window: r01-control-attempt1 $0.48, r02 pipe test $1.57, r03 pipe
+    test $2.04, r04 pipe test $3.00, r01-control $0.60, f01-control $2.72: $10.42. The
+    other $2.15 of that day's transcripts was outside any watcher window (set-up, dry
+    runs, and Gas Town sessions outside the pipe test's window).
+  - Nov 22: f02 $3.81, f03 failed starts $1.56 + $1.37 + $0.21, f03 $5.16: $12.11, which
+    is every model call of that day.
+  - Nov 23: f04 $3.23, the only spend that day; Console about $3.20.
+  - The Console gives day totals, not per-run figures, so `console_usd` is filled only for
+    f04-orchestrator (3.20), the one run that had a UTC day to itself. The other rows stay
+    blank; the day comparison above is the check for them.
+- Was f02 "Agent Teams"? Checked from what the run left in the bench config folder.
+  - It was started by `scripts/start_run.sh f02-agent-teams`, which sets
+    `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`, with the prompt "Create an agent team...".
+  - What is on disk is what ordinary background subagents leave: the lead made three
+    `Agent` tool calls (named `fastify-react-dev`, `zustand-dev`, `table-dev`, each
+    `isolation: worktree`, run in the background); their transcripts are under the lead
+    session's `subagents/` folder, marked `isSidechain`, agent type `general-purpose`, and
+    each ended with a hand-back to the lead. `teams/` is empty, the session's `tasks/`
+    folder is empty (no shared task list was used), and no `SendMessage` call was made by
+    anyone (an earlier note here said SendMessage was used; the transcripts show none).
+    No `TeamCreate` call exists, and the lead was not offered one.
+  - Why: in Claude Code 2.1.330 the separate team machinery is gone. The `Agent` tool's
+    own schema says `team_name` is "Deprecated; ignored. The session has a single implicit
+    team", and `TeamCreate`/`TeamDelete` are in the CLI's list of retired tool names. So in
+    this version "Agent Teams" means named background subagents that can be messaged; there
+    is no team config or teammate session to find. The r02 pipe test looks the same.
+  - Label changed in results.csv for r02 and f02 from "Agent Teams (lead + 3)" to "Agent
+    Teams switch on (2.1.330): lead + 3 named background subagents". The numbers are
+    unchanged. Whether the switch changes anything at all in 2.1.330 was not tested.
+- Round 2 of the fan-out round, approved by Ian: the same four tools, three apps, prompts,
+  model, effort settings (none pinned) and scoring. Changes: Gas Town's cap is $10 (the
+  others stay at $5); budget $30 as the Console counts it; Ian's stop line is $20 by
+  watcher for the round (set when the watcher was thought to read a third low; kept as
+  given). Run ids f05-control, f06-agent-teams, f07-gastown, f08-orchestrator, so round 1
+  rows are untouched. Harness changes for this, made before any round 2 run:
+  - `prompts/f05-control.md` to `f08-orchestrator.md`: copies of f01 to f04 with only the
+    run id in the comment line changed; the prompt text is identical (checked with diff of
+    `scripts/prompt.sh` output).
+  - `scripts/start_run.sh`: f05-control and f06-agent-teams start exactly as f01 and f02.
+  - `scripts/after_run.sh`: the baseline run for the speed and cost ratios can be set with
+    `BENCH_BASELINE` (default f01-control); round 2 uses f05-control.
+  - `results/results.csv`: empty rows for f05 to f08.
+  - Carried over from round 1: Gas Town runs with the bd wrapper for gastown issue 4220 and
+    the dry-run gate before the prompt. For Orchestrator.inc the run's watcher is started
+    just before Ian clicks "Create and start", after the app has been opened and cleaned
+    under a separate set-up watcher, so the timing columns need no hand correction.

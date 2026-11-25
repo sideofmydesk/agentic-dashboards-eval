@@ -19,7 +19,8 @@ else
   echo "skipped: run  bash scripts/setup_quality.sh  once first"
 fi
 step "4/6 concurrency and cost split"
-BASE=(); [ "$RUN_ID" != f01-control ] && [ -f "${BENCH_RUNS:-$_R/runs}/f01-control/run_metrics.json" ] && BASE=(--baseline f01-control)
+BL=${BENCH_BASELINE:-f01-control}  # round 2: BENCH_BASELINE=f05-control
+BASE=(); [ "$RUN_ID" != "$BL" ] && [ -f "${BENCH_RUNS:-$_R/runs}/$BL/run_metrics.json" ] && BASE=(--baseline "$BL")
 python3 -I "$HERE/run_metrics.py" "$RUN_ID" "${BASE[@]}"
 step "5/6 regressions and merge conflicts along main"
 if [ "${HISTORY_EVERY:-2}" = 0 ]; then
