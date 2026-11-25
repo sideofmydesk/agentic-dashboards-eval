@@ -879,3 +879,45 @@ Anything that differed from README.md during the pilot goes here (a changed comm
 - Cost of the test calls: about $0.12 by Claude Code's own figures, outside any watcher
   window. Round 2 spend by watcher is unchanged at $7.29 (f05 $2.13, f06 $3.44, f07
   attempt 1 $1.72, attempts 2 and 3 $0.00). f07 and f08 are waiting for Ian.
+
+## 2026-11-25, f07-gastown: fan-out run, round 2 (fourth start, after paid credit was added)
+
+- Cause of the refusals, found by Ian: the $120.60 in the Console was a promotional API
+  credit grant that does not cover Claude Code; paid credit was at -$0.44. Interactive
+  sessions bill paid credit, while `claude -p` and stream mode bill as Agent SDK, which
+  the grant covers. That matches what the test calls showed. Ian added $20 of paid credit.
+  Consequence for the round: Orchestrator.inc (stream mode) draws on the grant, the other
+  three tools on paid credit. Ian also notes the pilot key expires on Nov 28.
+- Interactive test first, as Ian asked: `claude "Reply with the single word OK."` in the
+  scratch folder at 17:19Z returned "OK" (about $0.04, outside any watcher window).
+- Fourth start, from scratch, by the helper session at 17:19Z, harness commit cf0ede3.
+  Same steps as the fourth start of f03: watcher first (on-cap `cd ~/gt && gt down --all`),
+  fresh town, max 3 polecats, `gt rig add`, `gt doctor --rig webapp --fix`, the bd wrapper
+  for gastown issue 4220 still in place, dry-run gate before the prompt. Watcher cap $10,
+  approved by Ian. Round 2 spend before this run: $7.29; stop line $22.50.
+- f07-gastown result: stopped by the watcher's 90-minute timer (91.1 minutes), watcher
+  estimate $6.28 over 453 model calls; the $10 cap was not reached. 57/245 tests
+  (fastify-react 17/91, zustand 14/72, table 26/82), 15/60 tasks fully passing. 15 task
+  commits on origin main (tasks 1 to 5 of each app), all merged between minute 3.7 and
+  minute 4.7, with their changelog lines; 0 regressions, no merge commits, no conflicts.
+  Round 1's f03 was 77/245 at its $5 cap in 34 minutes.
+- What happened: the Mayor made 12 beads (4 per app, 5 tasks each), slung the first three,
+  and started a background script to wait for all tasks. The first three beads were built
+  and merged within 5 minutes. Then nothing was dispatched for about 55 minutes: the
+  scheduler showed 3 beads scheduled and ready but no free capacity (two polecats marked
+  "idle-recovery-needed", one "idle-pr-open"), last dispatch 17:21:35Z. Spend in that
+  time was about $0.40, from patrols. At about minute 60 Gas Town dispatched again and
+  three polecats built tasks 6 to 10 of each app (15 task commits, on branches
+  `polecat/chrome/we-td09`, `polecat/nitro/we-82cq`, `polecat/rust/we-97a9`), which were
+  not merged when the timer ended the run. The helper typed nothing into any Gas Town
+  session after the prompt and did not try to unstick the scheduler.
+- Interventions: 0. No trust prompt (trust log empty), no question from the Mayor, no
+  action blocked by auto mode on screen. Effort high in all 23 sessions. Orchestrator-side
+  sessions (Mayor, Deacon, Witness, Refinery, dogs) took 56% of the cost. Against
+  f05-control the script reports 0.17 times the speed and 2.95 times the cost.
+- After the stop: the timer ran `cd ~/gt && gt down --all`; no session was left, $0.00
+  was spent after the watcher stopped, ports were free. `after_run.sh` took 42 minutes,
+  graded from origin main.
+- Round 2 spend by watcher: f05 $2.13, f06 $3.44, f07 attempt 1 $1.72, f07 $6.28: $13.57.
+  f08's $5 cap fits under the $22.50 line. Test calls outside watcher windows came to
+  about $0.16 more.
