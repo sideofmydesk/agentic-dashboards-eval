@@ -1,0 +1,187 @@
+{
+ "thresholds": {
+  "cyclomatic": 10,
+  "cognitive": 15,
+  "function_lines": 50,
+  "file_lines": 300,
+  "params": 4,
+  "nesting": 3
+ },
+ "size": {
+  "code_files": 29,
+  "loc": 1409,
+  "file_lines": {
+   "n": 29,
+   "mean": 48.59,
+   "median": 47,
+   "p90": 91,
+   "max": 108,
+   "limit": 300,
+   "over": 0,
+   "pct_over": 0.0
+  }
+ },
+ "analysability": {
+  "functions": 213,
+  "cyclomatic": {
+   "n": 213,
+   "mean": 1.82,
+   "median": 1,
+   "p90": 4,
+   "max": 18,
+   "limit": 10,
+   "over": 2,
+   "pct_over": 0.9
+  },
+  "cognitive": {
+   "n": 213,
+   "mean": 0.84,
+   "median": 0,
+   "p90": 2,
+   "max": 32,
+   "limit": 15,
+   "over": 2,
+   "pct_over": 0.9
+  },
+  "function_lines": {
+   "n": 213,
+   "mean": 8.1,
+   "median": 1,
+   "p90": 19,
+   "max": 80,
+   "limit": 50,
+   "over": 10,
+   "pct_over": 4.7
+  },
+  "statements": {
+   "n": 213,
+   "mean": 2.03,
+   "median": 0,
+   "p90": 7,
+   "max": 43
+  },
+  "params": {
+   "n": 213,
+   "mean": 0.96,
+   "median": 1,
+   "p90": 2,
+   "max": 3,
+   "limit": 4,
+   "over": 0,
+   "pct_over": 0.0
+  },
+  "max_nesting_per_file": {
+   "n": 29,
+   "mean": 1.07,
+   "median": 1,
+   "p90": 3,
+   "max": 4,
+   "limit": 3,
+   "over": 1,
+   "pct_over": 3.4
+  },
+  "smells": {
+   "total": 18,
+   "per_kloc": 12.78,
+   "top_rules": {
+    "sonarjs/no-nested-conditional": 4,
+    "sonarjs/super-linear-regex": 4,
+    "sonarjs/pseudo-random": 3,
+    "sonarjs/cognitive-complexity": 2,
+    "sonarjs/no-control-regex": 2,
+    "sonarjs/misplaced-loop-counter": 1,
+    "sonarjs/no-ignored-exceptions": 1,
+    "sonarjs/duplicates-in-character-class": 1
+   }
+  },
+  "unparsable_files": 0
+ },
+ "modularity": {
+  "modules": 29,
+  "fan_out": {
+   "n": 29,
+   "mean": 1.97,
+   "median": 1,
+   "p90": 5,
+   "max": 12
+  },
+  "fan_in": {
+   "n": 29,
+   "mean": 2,
+   "median": 1,
+   "p90": 6,
+   "max": 9
+  },
+  "shared_modules": 9,
+  "modules_in_cycles": 0,
+  "orphans": 0,
+  "functions_per_module": {
+   "n": 29,
+   "mean": 7.34,
+   "median": 6,
+   "p90": 18,
+   "max": 20
+  },
+  "exports_per_module": {
+   "n": 29,
+   "mean": 1.62,
+   "median": 1,
+   "p90": 3,
+   "max": 9
+  },
+  "classes": 0,
+  "methods_per_class": {
+   "n": 0
+  },
+  "components": 17,
+  "custom_hooks": 7
+ },
+ "reusability": {
+  "duplication": {
+   "pct_lines": 0.0,
+   "duplicated_lines": 0,
+   "clones": 0,
+   "min_tokens": 50
+  },
+  "shared_modules": 9,
+  "custom_hooks": 7
+ },
+ "modifiability": {
+  "duplication_pct": 0.0,
+  "mean_fan_out": 1.97,
+  "modules_in_cycles": 0
+ },
+ "testability": {
+  "files": {},
+  "test_files": 0,
+  "test_cases": 0,
+  "run": "none",
+  "coverage_method": null,
+  "coverage_pct": {
+   "lines": null,
+   "statements": null,
+   "branches": null,
+   "functions": null
+  }
+ },
+ "headline": {
+  "loc": 1409,
+  "functions": 213,
+  "cc_mean": 1.82,
+  "cc_max": 18,
+  "cognitive_mean": 0.84,
+  "cognitive_max": 32,
+  "pct_fn_over_cognitive_15": 0.9,
+  "fn_lines_mean": 8.1,
+  "fn_lines_max": 80,
+  "pct_fn_over_50_lines": 4.7,
+  "smells_per_kloc": 12.78,
+  "dup_pct": 0.0,
+  "modules_in_cycles": 0,
+  "mean_fan_out": 1.97,
+  "own_test_files": 0,
+  "own_test_cases": 0,
+  "own_tests_run": "none",
+  "coverage_lines_pct": null
+ }
+}

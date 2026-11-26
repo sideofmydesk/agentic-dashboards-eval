@@ -1,0 +1,170 @@
+{
+ "run_id": "f08-orchestrator",
+ "start": "2026-11-26T13:38:13.221911+00:00",
+ "idle_gap_s": 90.0,
+ "wall_min": 12.6,
+ "sessions": 7,
+ "concurrency": {
+  "peak_active_agents": 6,
+  "mean_active_agents": 1.99,
+  "mean_active_while_any_working": 3.07,
+  "minutes_with_2plus_active": 7.0,
+  "busy_agent_min": 25.0,
+  "idle_agent_min": 6.6,
+  "parallel_efficiency": 0.33
+ },
+ "cost": {
+  "total_usd": 2.6007,
+  "by_role": {
+   "orchestrator": {
+    "sessions": 1,
+    "cost_usd": 0.2581,
+    "busy_min": 8.2,
+    "model_calls": 45
+   },
+   "worker": {
+    "sessions": 6,
+    "cost_usd": 2.3426,
+    "busy_min": 16.8,
+    "model_calls": 218
+   }
+  },
+  "orchestrator_share": 0.099,
+  "tests_passed": 234,
+  "tests_total": 245,
+  "usd_per_passing_test": 0.0111
+ },
+ "sessions_detail": [
+  {
+   "session": "a5ce0945-bbb1-47b9-9438-7b1b0003152e",
+   "role": "orchestrator",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/.ao/data/worktrees/repo/orchestrator/repo-orchestrator",
+   "start_min": 0.0,
+   "end_min": 12.6,
+   "busy_min": 8.2,
+   "idle_min": 4.4,
+   "model_calls": 45,
+   "cost_usd": 0.2581,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "high"
+   ]
+  },
+  {
+   "session": "219458ce-4077-45c8-a49f-4db743303107",
+   "role": "worker",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/.ao/data/worktrees/repo/repo-19",
+   "start_min": 0.6,
+   "end_min": 7.5,
+   "busy_min": 7.0,
+   "idle_min": 0.0,
+   "model_calls": 77,
+   "cost_usd": 0.9549,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "medium"
+   ]
+  },
+  {
+   "session": "c7aee55a-cb9e-4605-b9c2-9de4ed73eec2",
+   "role": "worker",
+   "role_from": "default",
+   "cwd": "/home/ianmi/.ao/data/background-tasks/title-1521672621",
+   "start_min": 0.6,
+   "end_min": 0.6,
+   "busy_min": 0.0,
+   "idle_min": 0.0,
+   "model_calls": 1,
+   "cost_usd": 0.0094,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "low"
+   ]
+  },
+  {
+   "session": "0759995b-8026-48f7-af14-974d3d52b944",
+   "role": "worker",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/.ao/data/worktrees/repo/repo-20",
+   "start_min": 0.6,
+   "end_min": 6.6,
+   "busy_min": 6.0,
+   "idle_min": 0.0,
+   "model_calls": 91,
+   "cost_usd": 0.9414,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "medium"
+   ]
+  },
+  {
+   "session": "df9a7d22-a6ec-4864-a103-d41dbf4f3445",
+   "role": "worker",
+   "role_from": "default",
+   "cwd": "/home/ianmi/.ao/data/background-tasks/title-670847131",
+   "start_min": 0.6,
+   "end_min": 0.6,
+   "busy_min": 0.0,
+   "idle_min": 0.0,
+   "model_calls": 1,
+   "cost_usd": 0.0093,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "low"
+   ]
+  },
+  {
+   "session": "4adf4b1b-4496-460d-b280-861845f75a17",
+   "role": "worker",
+   "role_from": "folder",
+   "cwd": "/home/ianmi/.ao/data/worktrees/repo/repo-21",
+   "start_min": 0.6,
+   "end_min": 6.6,
+   "busy_min": 3.8,
+   "idle_min": 2.2,
+   "model_calls": 47,
+   "cost_usd": 0.4184,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "medium"
+   ]
+  },
+  {
+   "session": "79843584-e90e-45d3-b88b-01496638ef94",
+   "role": "worker",
+   "role_from": "default",
+   "cwd": "/home/ianmi/.ao/data/background-tasks/title-2043850386",
+   "start_min": 0.6,
+   "end_min": 0.6,
+   "busy_min": 0.0,
+   "idle_min": 0.0,
+   "model_calls": 1,
+   "cost_usd": 0.0092,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "efforts": [
+    "low"
+   ]
+  }
+ ],
+ "vs_baseline": {
+  "baseline": "f05-control",
+  "speedup_wall": 1.26,
+  "cost_ratio": 1.22
+ }
+}

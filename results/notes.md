@@ -921,3 +921,62 @@ Anything that differed from README.md during the pilot goes here (a changed comm
 - Round 2 spend by watcher: f05 $2.13, f06 $3.44, f07 attempt 1 $1.72, f07 $6.28: $13.57.
   f08's $5 cap fits under the $22.50 line. Test calls outside watcher windows came to
   about $0.16 more.
+
+## 2026-11-25, f08-orchestrator: fan-out run, round 2
+
+- Set up by the helper session at 19:34Z, harness commit 1aa1f29; Ian does the
+  clicks in the app and pastes the prompt, as in f04. Watcher `--cap 5`, started before the
+  app is opened (the app still holds the four f04 sessions). The old project "repo" is
+  removed with `ao project rm` and the f04 worktrees are moved to
+  `runs/f04-orchestrator/ao-worktrees/`. Unlike the plan written on the 24th, one watcher
+  covers both the set-up and the run (a second watcher would need a hand-over in the middle
+  of Ian's clicks); instead, before scoring, `started_at.txt` is set to the time of the
+  first model call and the watcher's own start is kept in `watcher_started_at.txt`, so the
+  scripts measure from the prompt. Orchestrator.inc runs Claude Code in stream mode, which
+  bills as Agent SDK (the promotional grant), not paid credit.
+- The watcher was restarted by the helper at 20:21Z for a fresh 90 minutes: Ian had not yet clicked after 47 minutes, no project was registered, no session existed and $0.00 had been spent.
+- The helper kept restarting the idle watcher (every 40 minutes, only while there were no
+  model calls and no sessions) until Ian started the run on 2026-11-26. The last watcher
+  start was 13:18:21Z, kept in `runs/f08-orchestrator/watcher_started_at.txt`. No spend
+  before the prompt.
+- Ian sent the prompt at 13:38:13Z (the app's record; it is the same text as
+  `scripts/prompt.sh f08-orchestrator`, checked by the helper). `started_at.txt` was set to
+  that time before scoring. The app's records show one human message to the orchestrator
+  and none to the workers other than the orchestrator's own task hand-over, so
+  interventions are recorded as 0. Not yet confirmed by Ian: what the pickers showed and
+  that he clicked no approval or trust prompt. The transcripts record effort high for the
+  orchestrator, medium for the 3 workers, and permission mode auto.
+- Fresh-start check: the orchestrator and the three workers were new Claude Code sessions
+  (no lines from before the run in their transcripts), there are no memory files for their
+  folders, and no tool call touched f04's folders, other run folders or `vendor/`.
+- f08-orchestrator result: 234/245 tests (fastify-react 88/91, zustand 65/72, table 81/82),
+  52/60 tasks fully passing, 61/61 task commits on the run folder's main, changelog
+  complete (one extra line for a zustand task-16 fix). Watcher estimate $2.60 over 147
+  model calls; the $5 cap was not reached. The orchestrator started 3 workers, one per
+  app, 33 seconds after the prompt. All task commits were on main 7.3 minutes after the
+  prompt and the orchestrator said DONE at 13:46:20Z, 8.1 minutes after the prompt. As in
+  f04 it noticed table task-4 had no commit of its own and had the worker add one. 0
+  merge commits, 0 conflicts. Against f05-control: 1.95 times the speed and 1.22 times the
+  cost.
+- `regressions` 14 (46 tests lost) is one point on main: the commit "zustand task-16:
+  Gomoku multi-step undo" broke the zustand app (180 to 134 tests passing) and the next
+  commit, "zustand task-16: fix game store undo definition", repaired it (193). No task
+  was worse at the end. Only 32 of 62 points on main were graded, so the count of tests
+  lost at that one point is exact but other short dips could have been missed.
+- Sessions: 1 orchestrator ($0.26, 10% of the cost), 3 workers ($0.95, $0.94 and $0.42),
+  3 one-call title sessions ($0.01 each, effort low).
+- Timing columns corrected by hand in results.csv, to the same definition as f04 (prompt
+  to DONE): `after_run.sh` wrote wall_min 42.4 (the watcher's whole life) and
+  speedup_vs_control 1.26 (f05's 15.8 minutes over 12.6, where 12.6 runs to the
+  orchestrator's last call at 13:50:48Z, a reply to a late worker report after DONE). The
+  row now has 8.1 and 1.95. Not corrected: mean_active_agents 1.99 and the busy/idle
+  minutes in run_metrics.json, which run to 12.6 minutes; peak_agents 6 counts the title
+  sessions. The files in results/quality are as the scripts wrote them.
+- After the run: the app was still open at 14:00Z, 14 minutes after DONE. The helper
+  stopped it with a terminate signal, as after f04 (not the app's own Quit), then stopped
+  the watcher at 42.4 minutes. One model call was made after DONE (13:50:48Z, inside the
+  watcher's window); none after the watcher stopped. No dev server was left listening.
+  `after_run.sh` took 36 minutes, graded from the run folder's repo.
+- Round 2 spend by watcher: f05 $2.13, f06 $3.44, f07 attempt 1 $1.72, f07 $6.28, f08
+  $2.60: $16.17, under the $22.50 stop line. Test calls outside watcher windows: about
+  $0.16. Round 2 is complete. `console_usd` for f05 to f08 is still empty.
