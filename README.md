@@ -30,6 +30,9 @@ but not across apps, so the work splits cleanly three ways. Every task commit al
 | Gas Town | gt 1.2.1, bd 1.0.0, Dolt 2.7.6 | high, every session |
 | Orchestrator.inc | 0.15.3 (round 2 on Claude Code 2.1.332) | orchestrator high, workers medium |
 
+In Claude Code 2.1.330 the Agent Teams switch started named background helpers, one per app, rather than a team
+with a shared task list or messages between agents. We keep the name because that is the switch we turned on.
+
 Every session used Claude Sonnet 5.5 in auto mode, with no person approving anything. Caps: $5 or 90 minutes
 (Gas Town $10 in round 2). Two rounds: f01 to f04 (21 to 23 Nov 2026) and f05 to f08 (25 to 26 Nov 2026), on one
 Windows computer under WSL Ubuntu.
