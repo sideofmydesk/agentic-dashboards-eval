@@ -33,7 +33,7 @@
    "session": "37256d8a-a1ab-4fd6-acb0-32d56b27cea3",
    "role": "orchestrator",
    "role_from": "started first",
-   "cwd": "/home/ianmi/dashboards-eval/runs/f01-control/repo",
+   "cwd": "~/dashboards-eval/runs/f01-control/repo",
    "start_min": 0.1,
    "end_min": 20.5,
    "busy_min": 20.4,
