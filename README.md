@@ -88,7 +88,8 @@ money and was not run for the paper.
 
 ## Licence
 
-LICENCE_PENDING
+The paper, figures, and results are licensed under CC BY 4.0. The code is licensed under the MIT License
+(see [LICENSE](LICENSE)), so you are free to use and change it.
 
 ## How AI was used
 
