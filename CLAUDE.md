@@ -1,6 +1,6 @@
 # dashboards-eval
 
-Pilot for Side of My Desk Research Edition 3: three Claude Code multi-agent tools
+Pilot for Side of My Desk Research Edition 2: three Claude Code multi-agent tools
 (Agent Teams, Gas Town, Orchestrator.inc) and plain Claude Code each build the same three
 Web-Bench apps side by side (the fan-out round, runs f01 to f04: `fastify-react`, `zustand`
 and `table`, 61 tasks, 245 hidden Playwright tests). docs/runbook.md has the steps.

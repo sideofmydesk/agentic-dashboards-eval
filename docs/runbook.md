@@ -1,6 +1,6 @@
 # dashboards-eval
 
-Pilot for Side of My Desk Research, Edition 3: do Claude Code multi-agent dashboards build
+Pilot for Side of My Desk Research, Edition 2 (first planned as Edition 3): do Claude Code multi-agent dashboards build
 a real app better than plain Claude Code, and at what cost?
 
 Four runs build the same three apps from the same starting point and prompt (the fan-out round):

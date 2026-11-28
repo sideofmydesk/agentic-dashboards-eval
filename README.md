@@ -1,10 +1,10 @@
 # agentic-dashboards-eval
 
-Test harness, prompts, scoring programs and per-run results for **Side of My Desk Research, Edition 3:
+Test harness, prompts, scoring programs and per-run results for **Side of My Desk Research, Edition 2:
 "Do Multi-Agent Dashboards Make Claude Code Faster? Three Tools and One Plain Session on Three Web-Bench Apps"**
 (Ian J Michel, Side of My Desk LLC, 2 December 2026).
 
-- Paper and summary: https://research.sideofmydesk.com/edition-3/
+- Paper and summary: https://research.sideofmydesk.com/edition-2/
 - DOI: DOI_PENDING
 
 ## What was tested
@@ -114,10 +114,10 @@ Independent work by Side of My Desk LLC; views are my own, not my employer's.
   title       = {Do Multi-Agent Dashboards Make Claude Code Faster?
                  Three Tools and One Plain Session on Three Web-Bench Apps},
   institution = {Side of My Desk LLC},
-  number      = {Research Edition 3},
+  number      = {Research Edition 2},
   year        = {2026},
   doi         = {DOI_PENDING},
-  url         = {https://research.sideofmydesk.com/edition-3/}
+  url         = {https://research.sideofmydesk.com/edition-2/}
 }
 ```
 
