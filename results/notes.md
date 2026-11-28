@@ -980,3 +980,39 @@ Anything that differed from README.md during the pilot goes here (a changed comm
 - Round 2 spend by watcher: f05 $2.13, f06 $3.44, f07 attempt 1 $1.72, f07 $6.28, f08
   $2.60: $16.17, under the $22.50 stop line. Test calls outside watcher windows: about
   $0.16. Round 2 is complete. `console_usd` for f05 to f08 is still empty.
+
+## 2026-11-28, effort and model check for f01, f02, f05, f06 and f08 (local evidence only)
+
+- Asked by Ian. No run was started and nothing but this entry was changed.
+- Evidence used: each session's Claude Code transcript in the bench config folder. Every
+  model request is recorded there with its parameters; the effort is the request's
+  `output_config.effort` and the model is the request's `model`. All requests of a
+  session were read, not a sample. Every session sent the same value on every request.
+- Result (model id `claude-sonnet-5-5` on every request of every session; thinking
+  "adaptive" everywhere):
+  - f01-control: 1 session, 101 requests, effort medium.
+  - f02-agent-teams: lead 18 requests, 3 subagents 59, 62 and 56 requests, all medium.
+  - f05-control: 1 session, 76 requests, effort medium.
+  - f06-agent-teams: lead 10 requests, 3 subagents 31, 69 and 64 requests, all medium.
+  - f08-orchestrator: orchestrator (repo-18) 23 requests, effort high; workers repo-19,
+    repo-20 and repo-21 with 45, 49 and 27 requests, all medium; the app's 3 one-request
+    title sessions, effort low.
+  - Also read, for comparison: f04-orchestrator has the same pattern (orchestrator 13
+    requests high; workers 50, 58 and 58 requests medium).
+- This confirms what the run logs said: f08 orchestrator high, workers medium; control
+  and Agent Teams medium. Nothing contradicts it.
+- Settings: no effort or model setting exists in the bench `settings.json`, in any run
+  folder's `.claude/settings.json`, or in the f08 worktrees' settings files. The wrapper
+  `bench-bin/claude` sets the model (and the subagent model) to `claude-sonnet-5-5` and
+  sets no effort. So medium is Claude Code's own default for these sessions, not a
+  setting of the pilot.
+- Orchestrator.inc's saved settings do not record the effort: in `~/.ao/data/ao.db` the
+  project's config has empty agent settings, and the f08 sessions (repo-18 to repo-21)
+  have empty `model` and `effort` columns (the f04 orchestrator row has model "sonnet",
+  effort empty). The "High" of the picker is therefore only evidenced by the requests the
+  orchestrator session sent. The workers' medium was not chosen by Ian in a picker; it is
+  what the app's workers ran with.
+- Found along the way, not corrected: the f08 transcripts record Claude Code version
+  2.1.332, while the f08 row in results.csv says 2.1.330 (written by the helper from the
+  earlier runs). f01, f02, f04, f05 and f06 all record 2.1.330. So f08 ran on a newer
+  Claude Code than the other runs. Ian to decide whether to correct the row.
