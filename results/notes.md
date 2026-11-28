@@ -1016,3 +1016,8 @@ Anything that differed from README.md during the pilot goes here (a changed comm
   2.1.332, while the f08 row in results.csv says 2.1.330 (written by the helper from the
   earlier runs). f01, f02, f04, f05 and f06 all record 2.1.330. So f08 ran on a newer
   Claude Code than the other runs. Ian to decide whether to correct the row.
+- Corrected on 2026-11-28 at Ian's request: the f08 row in results.csv now has
+  `claude_code_version` 2.1.332 (was 2.1.330), with a remark in its notes column. No other
+  file in the repo recorded f08's version. The run folder's `meta.json` (not committed)
+  still says 2.1.330: that is the version the bench wrapper reported when the folder was
+  prepared on Nov 25, a day before the run.
