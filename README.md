@@ -1,8 +1,8 @@
 # agentic-dashboards-eval
 
-Test harness, prompts, scoring programs and per-run results for **Side of My Desk Research, Edition 2:
+Test harness, prompts, scoring programs and per-run results for **Side Of My Desk™ Research, Edition 2:
 "Do Multi-Agent Dashboards Make Claude Code Faster? Three Tools and One Plain Session on Three Web-Bench Apps"**
-(Ian J Michel, Side of My Desk LLC, 2 December 2026).
+(Ian J Michel, Side Of My Desk™ LLC, 2 December 2026).
 
 - Paper and summary: https://research.sideofmydesk.com/edition-2/
 - DOI: 10.5281/zenodo.24632326
@@ -108,7 +108,7 @@ to the author's account and partly from credit the author bought. Apart from tha
 Anthropic subscription, the author has no financial tie to Anthropic, and none to the makers of Gas Town or
 Orchestrator.inc. None of them had any part in this work.
 
-Independent work by Side of My Desk LLC; views are my own, not my employer's.
+Independent work by Side Of My Desk™ LLC; views are my own, not my employer's.
 
 ## Cite
 
@@ -117,7 +117,7 @@ Independent work by Side of My Desk LLC; views are my own, not my employer's.
   author      = {Michel, Ian J},
   title       = {Do Multi-Agent Dashboards Make Claude Code Faster?
                  Three Tools and One Plain Session on Three Web-Bench Apps},
-  institution = {Side of My Desk LLC},
+  institution = {Side Of My Desk™ LLC},
   number      = {Research Edition 2},
   year        = {2026},
   doi         = {10.5281/zenodo.24632326},
